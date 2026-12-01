@@ -1,0 +1,28 @@
+# Google Scholar profiles of publication authors, used to link author names on
+# the publications page (_includes/pub-author.html).
+#
+# Key: the author's name exactly as it appears in bib/pubs.bib. Add one line
+# per spelling when a name appears in several forms.
+# Value: the `user=` identifier from the profile URL,
+# https://scholar.google.com/citations?user=<identifier>
+#
+# Every identifier here was taken from the person's own webpage. Authors
+# without an entry are shown as plain text.
+"Martin Monperrus": dJQf4SYAAAAJ
+"Julien Malka": LMstKqQAAAAJ
+"Carmine Cesarano": ysuXuCMAAAAJ
+"Aman Sharma": uCmqTQgAAAAJ
+"André Silva": PZoplKIAAAAJ
+"Sofia Bobadilla": 1Z2B2VIAAAAJ
+"Vivi Andersson": XanNuj4AAAAJ
+"Raphina Liu": h1uxQNcAAAAJ
+# alumni
+"Deepika Tiwari": pyc0zC0AAAAJ
+"Khashayar Etemadi": JwCMVZIAAAAJ
+"Javier Cabrera-Arteaga": nmxBA5gAAAAJ
+"Javier Cabrera Arteaga": nmxBA5gAAAAJ
+"Zimin Chen": aTuF1c4AAAAJ
+"César Soto-Valero": jNBoowwAAAAJ
+"He Ye": K6V2VzsAAAAJ
+"Fernanda Madeiral": Jqy0cu0AAAAJ
+"Nicolas Harrand": 2rVX5HgAAAAJ

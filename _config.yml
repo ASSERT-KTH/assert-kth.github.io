@@ -1,4 +1,4 @@
-name: ASSERT - AweSome SoftwarE Research Team
+name: ASSERT - AweSome Software Engineering Research Team
 url: http://assert-kth.github.io
 
 exclude: [bibble, README.md, Makefile, screenshot.png, infra]
@@ -45,3 +45,7 @@ collections:
 navigation:
   - title: Home
     link: /
+  - title: Publications
+    link: /publications.html
+  - title: Poster
+    link: /poster.html

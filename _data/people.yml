@@ -28,7 +28,7 @@ carmine:
 
 javierron:
     display_name: "Javier Ron"
-    role: grad
+    role: postdoc
     image: "/img/people/javierron.png"
     webpage: "https://www.kth.se/profile/javierro"
     unix_login: javier
@@ -146,6 +146,12 @@ heye:
     role: alum
     bio: "Ph.D., 2023. Now Assistant Professor at UCL."
     webpage: "https://heye.me/"
+
+fernanda:
+    display_name: "Fernanda Madeiral"
+    role: alum
+    bio: "PostDoc 2020–2022, now Assistant Professor at Universidade Federal de Pernambuco."
+    webpage: "https://fermadeiral.github.io/"
 
 long:
     display_name: "Long Zhang"

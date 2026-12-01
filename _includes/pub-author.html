@@ -1,0 +1,10 @@
+{%- comment -%}
+One author of a publication, linked to their Google Scholar profile when
+_data/scholar.yml has one. Usage: {% include pub-author.html name="Ada Lovelace" %}
+{%- endcomment -%}
+{%- assign scholar_id = site.data.scholar[include.name] -%}
+{%- if scholar_id -%}
+<a class="author" href="https://scholar.google.com/citations?user={{ scholar_id }}">{{ include.name }}</a>
+{%- else -%}
+{{ include.name }}
+{%- endif -%}
