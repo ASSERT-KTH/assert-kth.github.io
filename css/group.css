@@ -132,4 +132,60 @@ svg {
   vertical-align: middle;
 }
 
+/* Front page */
+.intro h1 {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.research-area h5 {
+  font-weight: 700;
+}
+
+/* Poster page */
+.poster {
+  display: block;
+  margin: 0 auto 2em;
+  max-width: 900px;
+  width: 100%;
+  border: 1px solid #EEE;
+}
+
+/* Publications page */
+.pub-years a {
+  margin-right: 0.8em;
+  font-weight: 700;
+}
+
+.pub-count {
+  color: #999;
+}
+
+.pub-year {
+  margin-top: 1.5em;
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid #EEE;
+}
+
+.pubs .pub {
+  margin-bottom: 1em;
+}
+.pubs .pubtitle {
+  font-weight: 700;
+}
+.pubs .venue {
+  font-style: italic;
+}
+.pubs .links a {
+  margin-left: 0.5em;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.pubs .links a::before {
+  content: "[";
+}
+.pubs .links a::after {
+  content: "]";
+}
+
 /*# sourceMappingURL=group.css.map */
