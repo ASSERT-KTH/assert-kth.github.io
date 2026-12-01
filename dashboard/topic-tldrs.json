@@ -48,5 +48,8 @@
   "0510-AI-Agent-Trajectories-Faithfulness-Verification.tex": "An agent's trajectory log is a self-report. Watch what it really does with eBPF and flag fabricated, omitted or misdescribed actions in Claude Code, Codex and Gemini CLI runs.",
   "0520-Agentic-Bill-of-Materials-Generation.tex": "Design an Agentic Bill of Materials (dependencies, MCP servers, sub-agents, models and their lineage) and a generator that checks configured components against what is actually served.",
   "0530-Verifying-Declared-Derivations-of-Open-Weight-Models.tex": "\"LoRA fine-tune of Llama\" is never checked. Compare weights against the trusted base model to verify declared derivations and spot hidden backdoors or removed safety alignment.",
-  "0540-Which-Model-Wrote-This-Robust-Attribution-of-LLM-Generated-Text.tex": "Combine watermarks and model fingerprints to tell which LLM wrote a text or code, even after paraphrasing, watermark scrubbing or spoofing."
+  "0540-Which-Model-Wrote-This-Robust-Attribution-of-LLM-Generated-Text.tex": "Combine watermarks and model fingerprints to tell which LLM wrote a text or code, even after paraphrasing, watermark scrubbing or spoofing.",
+  "0550-From-Permission-Prompts-to-Rewrite-Hints.tex": "Nobody reads agent permission prompts. Deny risky shell commands with a hint to the agent instead, and measure whether Claude Code, Codex and Gemini CLI rewrite them safely or just dodge the check.",
+  "0560-Monitor-Aware-AI-Agents.tex": "eBPF monitors assume the agent cannot see them. Test whether Claude Code, Codex and Gemini CLI detect and evade AgentSight, Tetragon and Falco, then design monitors that stay robust.",
+  "0570-Differential-Testing-for-Formal-Solidity.tex": "Several Lean models formalize Solidity, so they must agree on every program. Fuzz them against each other and triage each divergence into a confirmed bug with a minimal test case."
 }
