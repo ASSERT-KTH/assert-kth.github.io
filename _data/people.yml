@@ -153,6 +153,12 @@ fernanda:
     bio: "PostDoc 2020–2022, now Assistant Professor at Universidade Federal de Pernambuco."
     webpage: "https://fermadeiral.github.io/"
 
+thomas:
+    display_name: "Thomas Durieux"
+    role: alum
+    bio: "PostDoc 2020–2022, now Senior Engineer at Endor Labs."
+    webpage: "https://durieux.me/info/"
+
 long:
     display_name: "Long Zhang"
     role: alum
