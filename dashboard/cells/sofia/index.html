@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <style>
-  /* Gävle Goat: straw gold and ribbon red on a snowy winter night */
+  /* Gävle Goat on the board's own green-on-black theme: the straw and the
+     red ribbons live in the goat only, everything else uses the tokens */
   :root {
-    --bg: #0c1322; --bg-2: #131d33; --ink: #fbf1da; --ink-2: #d9c9a6; --ink-3: #8d8670;
-    --straw: #e7b04b; --straw-dark: #b37a26; --red: #d0172f; --line: #3a3322; --snow: #eef3fb;
+    --bg: #0b120d; --ink: #d8f5e0; --ink-2: #8fbf9f; --ink-3: #55805f;
+    --green: #35e07c; --green-dim: #1f9e57; --line: #1d3323;
   }
   * { margin: 0; box-sizing: border-box; }
   body {
-    background: radial-gradient(ellipse at 50% 120%, #1c2a47 0%, var(--bg) 65%);
-    color: var(--ink);
+    background: var(--bg); color: var(--ink);
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     height: 100vh; overflow: hidden;
+    display: flex; flex-direction: column;
   }
   /* falling snow, behind everything */
   .snow { position: fixed; inset: 0; pointer-events: none; }
   .snow i {
-    position: absolute; top: -4vh; border-radius: 50%; background: var(--snow);
+    position: absolute; top: -4vh; border-radius: 50%; background: var(--ink);
     animation: fall linear infinite;
   }
   @keyframes fall { to { transform: translate(var(--drift), 108vh); } }
@@ -26,7 +27,7 @@
   /* sized against the cell's own frame (container units), so the goat fills
      the fullscreen monitor scene and stays compact in the grid tile */
   .stage {
-    position: relative; height: 100%; container-type: size;
+    position: relative; flex: 1; min-height: 0; container-type: size;
     display: flex; align-items: center; justify-content: center;
   }
   .goat-row {
@@ -34,106 +35,74 @@
     gap: clamp(8px, 3cqw, 28px); padding: clamp(6px, 3cqmin, 40px);
     width: 100%; height: 100%;
   }
-  .goat { flex: none; display: flex; flex-direction: column; align-items: center; gap: .3em; }
-  .goat svg { width: min(26cqw, 66cqh); height: auto; display: block; }
-  .standing {
-    color: var(--straw); font-size: clamp(8px, min(2.4cqw, 4cqh), 14px);
-    white-space: nowrap; letter-spacing: .04em;
-  }
-  .bubble {
-    position: relative;
-    background: var(--bg-2);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--red);
-    border-radius: 8px;
-    padding: .7em .9em;
-    color: var(--ink-2);
-    line-height: 1.4;
-    font-size: clamp(8px, min(2.6cqw, 4.6cqh), 15px);
-    min-width: 0;
-  }
-  /* tail pointing left, at the goat */
-  .bubble::before {
-    content: "";
-    position: absolute;
-    left: -.55em; top: 2.2em;
-    border: .55em solid transparent;
-    border-left: 0;
-    border-right-color: var(--line);
-  }
-  .bubble .hi { color: var(--ink); }
-  .bubble .hi b { color: var(--straw); }
-  .body { display: flex; gap: 1em; align-items: center; margin-top: .4em; }
-  .bubble ol { margin-left: 1.4em; flex: 1; min-width: 0; }
-  .bubble li { margin-bottom: .45em; }
-  .bubble li::marker { color: var(--red); font-weight: 700; }
-  .bubble a { color: var(--ink); text-decoration: none; }
-  .bubble a:hover .title { text-decoration: underline; }
-  .bubble .title { color: var(--ink); font-weight: 700; display: block; }
-  .bubble .venue { color: var(--straw); white-space: nowrap; }
-  .qr { flex: none; text-align: center; color: var(--ink-3); font-size: .8em; }
-  .qr svg {
-    display: block; width: 7.5em; height: 7.5em; margin: 0 auto .3em;
-    border-radius: 4px; outline: 2px solid var(--straw);
-  }
-  .qr a { color: var(--ink-2); }
+  .goat { flex: none; display: flex; flex-direction: column; align-items: center; gap: .4em; }
+  .goat svg { display: block; height: auto; }
+  .standing { color: var(--ink-2); white-space: nowrap; letter-spacing: .04em; }
 
-  /* tall frame (fullscreen monitor scene): bubble above a big goat */
+  .papers { color: var(--ink-2); line-height: 1.4; min-width: 0; }
+  .papers .hi { color: var(--ink); }
+  .papers .hi b { color: var(--green); }
+  .body { display: flex; align-items: center; }
+  .papers ol { margin-left: 1.6em; flex: 1; min-width: 0; }
+  .papers li::marker { color: var(--green); font-weight: 700; }
+  .papers a { color: inherit; text-decoration: none; }
+  .papers a:hover .title { text-decoration: underline; }
+  .papers .title { color: var(--ink); font-weight: 700; display: block; }
+  .papers .venue { color: var(--green-dim); display: block; }
+  .qr { flex: none; text-align: center; color: var(--ink-3); }
+  .qr svg { display: block; margin: 0 auto; border-radius: 3px; }
+  .qr span { display: block; margin-top: .5em; }
+
+  /* grid tile (short frame): short titles and a small QR */
+  @container (max-height: 319px) {
+    .goat-row { gap: 3cqw; padding: 3cqmin 3.5cqw; }
+    .goat svg { width: min(22cqw, 50cqh); }
+    .standing { font-size: clamp(7px, min(1.9cqw, 4cqh), 12px); }
+    .papers { flex: 1; font-size: clamp(8px, min(2.65cqw, 5.2cqh), 15px); }
+    .papers .long { display: none; }
+    .papers .venue { font-size: .85em; }
+    .papers li { margin-bottom: .35em; }
+    .body { gap: .8em; margin-top: .5em; }
+    .qr svg { width: 5.6em; height: 5.6em; }
+    .qr span { display: none; }
+  }
+  /* narrow tile: the list and the QR need the room more than the goat */
+  @container (max-height: 319px) and (max-width: 400px) {
+    .goat { display: none; }
+    .papers { font-size: clamp(8px, min(3.2cqw, 5.6cqh), 14px); }
+  }
+
+  /* tall frame: the papers above a big goat */
   @container (min-height: 320px) {
-    .goat-row { flex-direction: column-reverse; gap: clamp(14px, 3cqh, 36px); padding-block: 4cqh; }
+    .goat-row { flex-direction: column-reverse; gap: clamp(14px, 4cqh, 44px); padding-block: 4cqh; }
     .goat svg { width: min(34cqw, 30cqh); }
     .standing { font-size: clamp(12px, min(1.6cqw, 2.4cqh), 26px); }
-    .bubble { font-size: clamp(13px, min(1.8cqw, 2.8cqh), 30px); max-width: min(94cqw, 50em); }
-    .qr svg { width: 9em; height: 9em; }
-    .bubble::before {
-      left: 50%; top: 100%;
-      border: .7em solid transparent;
-      border-bottom: 0;
-      border-top-color: var(--line);
-      transform: translateX(-50%);
-    }
+    .papers { font-size: clamp(13px, min(1.8cqw, 2.8cqh), 30px); max-width: min(94cqw, 50em); }
+    .papers .short { display: none; }
+    .papers li { margin-bottom: .55em; }
+    .body { gap: 1.5em; margin-top: .6em; }
+    .qr { font-size: .7em; }
+    .qr svg { width: 12em; height: 12em; }
   }
-  /* big landscape frame (cell opened alone, fullscreen on a wide screen):
-     goat on the left, the bubble stretches across the rest of the width */
+  /* big landscape frame (fullscreen on the monitor, or the cell opened
+     alone): goat on the left, the papers across the rest of the width */
   @container (min-height: 320px) and (min-aspect-ratio: 4/3) {
-    .goat-row { flex-direction: row; gap: 3cqw; padding: 5cqh 4cqw; }
+    .goat-row { flex-direction: row; gap: 4cqw; padding: 5cqh 5cqw; }
     .goat svg { width: min(25cqw, 58cqh); }
     .standing { font-size: clamp(12px, min(1.5cqw, 3cqh), 30px); }
-    .bubble {
-      flex: 1; max-width: none; padding: 1.1em 1.4em;
-      font-size: clamp(13px, min(1.75cqw, 3.4cqh), 40px);
-    }
-    .body { gap: 2em; margin-top: .7em; }
-    .bubble li { margin-bottom: .7em; }
-    .qr { font-size: .7em; }
+    .papers { flex: 1; max-width: none; font-size: clamp(13px, min(1.75cqw, 3.4cqh), 40px); }
+    .body { gap: 2em; margin-top: .8em; }
+    .papers li { margin-bottom: .7em; }
     .qr svg { width: 13em; height: 13em; }
-    .bubble::before {
-      left: -.7em; top: 2.2em; transform: none;
-      border: .7em solid transparent;
-      border-left: 0;
-      border-right-color: var(--line);
-    }
   }
-  .bubble .short { display: none; }
-  /* grid tile (short frame): short titles, venue inline, compact QR */
-  @container (max-height: 319px) {
-    .goat svg { width: min(24cqw, 52cqh); }
-    .bubble { font-size: clamp(8px, min(2.7cqw, 5.2cqh), 14px); }
-    .bubble .long { display: none; }
-    .bubble .short { display: inline; }
-    .bubble .title { display: inline; }
-    .bubble .venue { white-space: normal; }
-    .bubble .venue::before { content: " · "; color: var(--ink-3); }
-    .bubble li { margin-bottom: .3em; }
-    .body { gap: .6em; }
-    .qr { font-size: .75em; }
-    .qr svg { width: 6em; height: 6em; }
-    .qr a { display: none; }
+
+  footer {
+    flex: none; display: flex; align-items: baseline; gap: .7rem;
+    padding: 5px 10px; border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--ink-3);
   }
-  @container (max-height: 319px) and (max-width: 360px) {
-    .goat { display: none; }
-    .bubble::before { display: none; }
-  }
+  footer a { color: var(--green-dim); text-decoration: none; }
+  footer a:hover { color: var(--green); }
 
   .goat svg { animation: sway 4.5s ease-in-out infinite alternate; transform-origin: 50% 100%; }
   @keyframes sway { from { transform: rotate(-.8deg); } to { transform: rotate(.8deg); } }
@@ -210,8 +179,8 @@
       </svg>
       <div class="standing" id="standing"></div>
     </div>
-    <div class="bubble">
-      <span class="hi"><b>God jul!</b> 🐐 Here are my top 3 papers:</span>
+    <div class="papers">
+      <span class="hi"><b>God jul!</b> 🐐 Here are my 3 most recent papers:</span>
       <div class="body">
         <ol>
           <li><a href="https://arxiv.org/abs/2608.13191" target="_blank" rel="noopener">
@@ -225,23 +194,27 @@
             <span class="venue">IEEE TSE 2025</span></a></li>
         </ol>
         <div class="qr">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" role="img" aria-label="QR code to sofiabobadilla.github.io" class="segno"><path fill="#fff4dc" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#2a1606" shape-rendering="crispEdges" d="M2 2.5h7m2 0h1m1 0h3m2 0h5m1 0h7m-29 1h1m5 0h1m2 0h1m2 0h4m2 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h3m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h3m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h5m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h7m2 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h2m2 0h1m2 0h2m1 0h1m-21 1h1m2 0h1m1 0h2m1 0h5m2 0h2m2 0h1m1 0h1m1 0h1m-24 1h4m1 0h1m1 0h3m1 0h1m2 0h2m4 0h3m2 0h1m2 0h1m-29 1h4m1 0h2m1 0h2m8 0h3m2 0h5m-26 1h3m3 0h1m5 0h2m2 0h2m4 0h1m1 0h2m-27 1h2m1 0h4m2 0h1m5 0h2m1 0h4m2 0h1m1 0h2m-29 1h2m2 0h2m4 0h1m1 0h1m2 0h7m-21 1h1m1 0h1m2 0h1m1 0h2m1 0h1m5 0h1m2 0h1m1 0h2m1 0h4m-28 1h4m2 0h5m1 0h2m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m-28 1h1m1 0h5m1 0h1m4 0h3m1 0h1m2 0h2m5 0h1m-20 1h5m4 0h1m3 0h3m1 0h1m2 0h1m-29 1h1m2 0h1m1 0h2m1 0h2m3 0h1m4 0h1m1 0h2m1 0h1m3 0h2m-27 1h1m1 0h1m3 0h1m1 0h1m2 0h1m3 0h1m2 0h1m3 0h1m2 0h2m-29 1h1m5 0h1m1 0h2m1 0h2m1 0h3m3 0h5m1 0h1m-19 1h6m2 0h5m3 0h1m1 0h3m-29 1h7m2 0h1m2 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m3 0h3m-27 1h1m1 0h3m1 0h1m3 0h3m1 0h4m2 0h5m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h6m-28 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m5 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h2m2 0h2m1 0h3m2 0h1m2 0h1m-28 1h7m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1"/></svg>
-          <a href="https://sofiabobadilla.github.io/" target="_blank" rel="noopener">sofiabobadilla.github.io</a>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" role="img" aria-label="QR code to sofiabobadilla.github.io" class="segno"><path fill="#d8f5e0" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#060a07" shape-rendering="crispEdges" d="M2 2.5h7m2 0h1m1 0h3m2 0h5m1 0h7m-29 1h1m5 0h1m2 0h1m2 0h4m2 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h3m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h3m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h5m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h7m2 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h2m2 0h1m2 0h2m1 0h1m-21 1h1m2 0h1m1 0h2m1 0h5m2 0h2m2 0h1m1 0h1m1 0h1m-24 1h4m1 0h1m1 0h3m1 0h1m2 0h2m4 0h3m2 0h1m2 0h1m-29 1h4m1 0h2m1 0h2m8 0h3m2 0h5m-26 1h3m3 0h1m5 0h2m2 0h2m4 0h1m1 0h2m-27 1h2m1 0h4m2 0h1m5 0h2m1 0h4m2 0h1m1 0h2m-29 1h2m2 0h2m4 0h1m1 0h1m2 0h7m-21 1h1m1 0h1m2 0h1m1 0h2m1 0h1m5 0h1m2 0h1m1 0h2m1 0h4m-28 1h4m2 0h5m1 0h2m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m-28 1h1m1 0h5m1 0h1m4 0h3m1 0h1m2 0h2m5 0h1m-20 1h5m4 0h1m3 0h3m1 0h1m2 0h1m-29 1h1m2 0h1m1 0h2m1 0h2m3 0h1m4 0h1m1 0h2m1 0h1m3 0h2m-27 1h1m1 0h1m3 0h1m1 0h1m2 0h1m3 0h1m2 0h1m3 0h1m2 0h2m-29 1h1m5 0h1m1 0h2m1 0h2m1 0h3m3 0h5m1 0h1m-19 1h6m2 0h5m3 0h1m1 0h3m-29 1h7m2 0h1m2 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m3 0h3m-27 1h1m1 0h3m1 0h1m3 0h3m1 0h4m2 0h5m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h6m-28 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m5 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h2m2 0h2m1 0h3m2 0h1m2 0h1m-28 1h7m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1"/></svg>
+          <span>scan for more</span>
         </div>
       </div>
     </div>
   </div>
 </main>
+<footer>
+  <span>Gävlebocken</span>
+  <a href="https://sofiabobadilla.github.io/" target="_blank" rel="noopener">sofiabobadilla.github.io →</a>
+</footer>
 <script>
   // Snowfall: a handful of flakes with random size, speed and drift.
   (function () {
     var snow = document.querySelector('.snow');
-    for (var i = 0; i < 40; i++) {
+    for (var i = 0; i < 28; i++) {
       var f = document.createElement('i');
       var s = 1.5 + Math.random() * 3.5;
       f.style.width = f.style.height = s + 'px';
       f.style.left = (Math.random() * 100) + 'vw';
-      f.style.opacity = (.35 + Math.random() * .6).toFixed(2);
+      f.style.opacity = (.2 + Math.random() * .45).toFixed(2);
       f.style.setProperty('--drift', ((Math.random() - .5) * 12).toFixed(1) + 'vw');
       f.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + 's';
       f.style.animationDelay = (-Math.random() * 16).toFixed(1) + 's';
