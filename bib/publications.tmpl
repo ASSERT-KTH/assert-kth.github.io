@@ -1,53 +1,71 @@
-<table class="table">
-<tbody>
-	{%- set prev_year = 1900 %}
+{#- Rendered by bibble (see the Makefile) from bib/pubs.bib, which
+    bib/update-pubs.py generates. Entries arrive sorted by year, newest first.
+    The output is a Jekyll include, so it may contain Liquid tags. -#}
+{%- macro clean(s) -%}
+{{ s|replace('{', '')|replace('}', '')|replace('\\&', '&')|escape }}
+{%- endmacro -%}
+<p class="pub-years">
+	{%- set ns = namespace(prev='') %}
 	{%- for entry in entries %}
-	<tr>
-		<td>
-			<span class="date">
-				{% if entry.fields['year'] != prev_year %}
-				<big><strong>{{ entry.fields['year'] }}</strong></big><br />
-				{% endif %}
-				{%- set prev_year = entry.fields['year'] %}
-				{{ entry.fields['month']|monthname }}
-			</span>
-		</td>
-		<td class="publication">
-			<span class="pubtitle">
-				{%- set url = entry|main_url %}
-				{%- if url %}
-				<img src="img/pdficon_small.png" width="16"
-					height="16" alt="PDF" />
-				<a href="{{ url|escape }}">{{ entry|title }}</a>.
-				{%- else %}
-				{{ entry|title }}.
-				{%- endif %}
-			</span><br />
-			<span class="authors">
-				{{ entry.persons['author']|author_list }}.
-			</span><br />
-			<span class="venuetype">{{ entry|venue_type -}}</span><span class="venue">{{ entry|venue -}}</span>.
-			{%- if entry.fields['note'] %}
-			<span class="note">
-			{{ entry.fields['note']|escape }}.
-			</span>
-			{%- endif %}
-			<br />
-			<span class="links">
-			{%- for type, url in (entry|extra_urls).items() %}
-				[<a href="{{ url|escape }}">{{ type|escape }}</a>]
-			{%- endfor %}
-				{%- if entry.fields['abstract'] %}
-				[<a class="dropdown-toggle" data-toggle="dropdown" href="javascript:void(0);" onclick="$('#abstract_{{entry.fields['key']}}').slideToggle('fast');return false;">abstract</a>]
-				{%- endif %}
-			</span>
-			{%- if entry.fields['abstract'] %}
-			<div id="abstract_{{entry.fields['key']}}" class="abstract">
-			{{ entry.fields['abstract'] |escape }}
-			</div>
-			{%- endif %}
-		</td>
-	</tr>
+	{%- if entry.fields['year'] != ns.prev %}
+	<a href="#y{{ entry.fields['year'] }}">{{ entry.fields['year'] }}</a>
+	{%- set ns.prev = entry.fields['year'] %}
+	{%- endif %}
 	{%- endfor %}
-</tbody>
-</table>
+</p>
+<p class="pub-count">{{ entries|length }} publications.</p>
+
+{%- set ns = namespace(prev='') %}
+{%- for entry in entries %}
+{%- set f = entry.fields %}
+{%- if f['year'] != ns.prev %}
+{%- if ns.prev %}
+</ul>
+{%- endif %}
+<h2 class="pub-year" id="y{{ f['year'] }}">{{ f['year'] }}</h2>
+<ul class="pubs list-unstyled">
+{%- set ns.prev = f['year'] %}
+{%- endif %}
+	<li class="pub">
+		<span class="pubtitle">
+			{%- if f['url'] %}
+			<a href="{{ f['url']|escape }}">{{ clean(f['title']) }}</a>
+			{%- else %}
+			{{ clean(f['title']) }}
+			{%- endif %}
+		</span><br />
+		{#- each author goes through a Jekyll include, which links the name to
+		    a Google Scholar profile when _data/scholar.yml has one #}
+		<span class="authors">
+			{%- for person in entry.persons['author'] -%}
+			{%- if not loop.first %}{{ ', and ' if loop.last and loop.length > 2 else (' and ' if loop.last else ', ') }}{% endif -%}
+			{{ '{%' }} include pub-author.html name="{{ person|author_fmt|replace('"', '')|escape }}" {{ '%}' }}
+			{%- endfor -%}
+		</span><br />
+		<span class="venue">
+			{%- if entry.type == 'article' %}
+			{{ clean(f['journal']) }}
+			{%- elif entry.type == 'techreport' %}
+			{%- if f['institution'] == 'arXiv' %}
+			arXiv preprint {{ f['number']|escape }}
+			{%- else %}
+			Technical report, {{ clean(f['institution']) }}
+			{%- endif %}
+			{%- else %}
+			{{ clean(f['booktitle']) }}
+			{%- endif %}
+		</span>
+		<span class="links">
+			{%- if f['doi'] %}
+			<a href="https://doi.org/{{ f['doi']|escape }}">doi</a>
+			{%- endif %}
+			{%- if f['arxiv_id'] and entry.type != 'techreport' %}
+			<a href="https://arxiv.org/abs/{{ f['arxiv_id']|escape }}">arXiv</a>
+			{%- endif %}
+			{%- if f['code_url'] %}
+			<a href="{{ f['code_url']|escape }}">code</a>
+			{%- endif %}
+		</span>
+	</li>
+{%- endfor %}
+</ul>

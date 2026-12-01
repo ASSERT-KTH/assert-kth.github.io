@@ -1,5 +1,5 @@
 {
-  "team": "ASSERT — AweSome SoftwarE Research Team",
+  "team": "ASSERT — AweSome Software Engineering Research Team",
   "university": "KTH Royal Institute of Technology",
   "department": "Division of Theoretical Computer Science (TCS)",
   "members": [
@@ -34,7 +34,7 @@
     {
       "id": "javierron",
       "name": "Javier Ron",
-      "role": "PhD",
+      "role": "PostDoc",
       "cell": true,
       "image": "/img/people/javierron.png"
     },

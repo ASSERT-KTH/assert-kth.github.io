@@ -145,3 +145,49 @@ svg {
     // make the alignment just like img from bootstrap's reboot.scss
     vertical-align: middle;
 }
+
+/* Front page */
+.intro {
+    h1 { font-weight: 700; letter-spacing: .04em; }
+}
+
+.research-area {
+    h5 { font-weight: 700; }
+}
+
+/* Poster page */
+.poster {
+    display: block;
+    margin: 0 auto 2em;
+    max-width: 900px;
+    width: 100%;
+    border: 1px solid $light-gray;
+}
+
+/* Publications page */
+.pub-years {
+    a { margin-right: .8em; font-weight: 700; }
+}
+
+.pub-count {
+    color: $gray;
+}
+
+.pub-year {
+    margin-top: 1.5em;
+    padding-bottom: .2em;
+    border-bottom: 1px solid $light-gray;
+}
+
+.pubs {
+    .pub { margin-bottom: 1em; }
+    .pubtitle { font-weight: 700; }
+    .venue { font-style: italic; }
+    .links a {
+        margin-left: .5em;
+        font-size: .85em;
+        white-space: nowrap;
+        &::before { content: "["; }
+        &::after { content: "]"; }
+    }
+}

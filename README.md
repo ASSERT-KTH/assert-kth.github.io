@@ -49,6 +49,12 @@ Publication List
 
 The list of publications is in `bib/pubs.bib`. Typing `make` will generate `pubs.html`, which contains a pretty, sorted HTML-formatted list of papers. The public page, `publications.html`, also has a link to download the original BibTeX.
 
+`bib/pubs.bib` is itself generated: `python3 bib/update-pubs.py` downloads the BibTeX file behind [Martin Monperrus's publication list](https://www.monperrus.net/martin/publications), keeps the research papers since 2018 and rewrites `bib/pubs.bib`. Rerun it to pick up new papers, then commit the result. It needs `pybtex`, which comes with bibble.
+
+Because the source is Martin Monperrus's list, the page only covers papers he co-authored. Team papers without him are missing, in particular those of [Benoit Baudry](https://softwarediversity.eu/); adding a second source to `bib/update-pubs.py` would close that gap.
+
+Author names on the page link to Google Scholar profiles listed in `_data/scholar.yml`, keyed by the name as it appears in `bib/pubs.bib`. Authors without an entry are shown as plain text; add a line to link one.
+
 
 News Items and Blog Posts
 -------------------------
