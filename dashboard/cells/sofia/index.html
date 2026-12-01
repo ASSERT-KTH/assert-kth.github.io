@@ -3,59 +3,88 @@
 <head>
 <meta charset="utf-8">
 <style>
+  /* Gävle Goat: straw gold and ribbon red on a snowy winter night */
   :root {
-    --bg: #0b120d; --ink: #d8f5e0; --ink-2: #8fbf9f; --ink-3: #55805f;
-    --green: #35e07c; --green-dim: #1f9e57; --line: #1d3323;
+    --bg: #0c1322; --bg-2: #131d33; --ink: #fbf1da; --ink-2: #d9c9a6; --ink-3: #8d8670;
+    --straw: #e7b04b; --straw-dark: #b37a26; --red: #d0172f; --line: #3a3322; --snow: #eef3fb;
   }
   * { margin: 0; box-sizing: border-box; }
   body {
-    background: var(--bg); color: var(--ink);
+    background: radial-gradient(ellipse at 50% 120%, #1c2a47 0%, var(--bg) 65%);
+    color: var(--ink);
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     height: 100vh; overflow: hidden;
   }
-  /* sized against the cell's own frame (container units), so the panda
-     fills the fullscreen monitor scene and stays compact in the grid tile */
+  /* falling snow, behind everything */
+  .snow { position: fixed; inset: 0; pointer-events: none; }
+  .snow i {
+    position: absolute; top: -4vh; border-radius: 50%; background: var(--snow);
+    animation: fall linear infinite;
+  }
+  @keyframes fall { to { transform: translate(var(--drift), 108vh); } }
+
+  /* sized against the cell's own frame (container units), so the goat fills
+     the fullscreen monitor scene and stays compact in the grid tile */
   .stage {
-    height: 100%; container-type: size;
+    position: relative; height: 100%; container-type: size;
     display: flex; align-items: center; justify-content: center;
   }
-  .panda-row {
+  .goat-row {
     display: flex; align-items: center; justify-content: center;
-    gap: clamp(10px, 3cqw, 28px); padding: clamp(6px, 4cqmin, 40px);
+    gap: clamp(8px, 3cqw, 28px); padding: clamp(6px, 3cqmin, 40px);
     width: 100%; height: 100%;
   }
-  .panda-row svg { flex: none; width: min(28cqw, 70cqh); height: auto; }
+  .goat { flex: none; display: flex; flex-direction: column; align-items: center; gap: .3em; }
+  .goat svg { width: min(26cqw, 66cqh); height: auto; display: block; }
+  .standing {
+    color: var(--straw); font-size: clamp(8px, min(2.4cqw, 4cqh), 14px);
+    white-space: nowrap; letter-spacing: .04em;
+  }
   .bubble {
     position: relative;
-    background: #0f1811;
+    background: var(--bg-2);
     border: 1px solid var(--line);
+    border-top: 3px solid var(--red);
     border-radius: 8px;
-    padding: .8em 1em;
+    padding: .7em .9em;
     color: var(--ink-2);
-    line-height: 1.55;
-    font-size: clamp(9px, min(3.2cqw, 5.4cqh), 16px);
+    line-height: 1.4;
+    font-size: clamp(8px, min(2.6cqw, 4.6cqh), 15px);
+    min-width: 0;
   }
-  /* tail pointing left, at the panda */
+  /* tail pointing left, at the goat */
   .bubble::before {
     content: "";
     position: absolute;
-    left: -.55em; top: 2.5em;
+    left: -.55em; top: 2.2em;
     border: .55em solid transparent;
     border-left: 0;
     border-right-color: var(--line);
   }
   .bubble .hi { color: var(--ink); }
-  .bubble ol { margin: .4em 0 0 1.4em; }
-  .bubble li { margin-bottom: .35em; }
-  .bubble a { color: var(--green); text-decoration: none; }
-  .bubble a:hover { text-decoration: underline; }
-  .bubble .title { color: var(--ink); font-weight: 700; }
+  .bubble .hi b { color: var(--straw); }
+  .body { display: flex; gap: 1em; align-items: center; margin-top: .4em; }
+  .bubble ol { margin-left: 1.4em; flex: 1; min-width: 0; }
+  .bubble li { margin-bottom: .45em; }
+  .bubble li::marker { color: var(--red); font-weight: 700; }
+  .bubble a { color: var(--ink); text-decoration: none; }
+  .bubble a:hover .title { text-decoration: underline; }
+  .bubble .title { color: var(--ink); font-weight: 700; display: block; }
+  .bubble .venue { color: var(--straw); white-space: nowrap; }
+  .qr { flex: none; text-align: center; color: var(--ink-3); font-size: .8em; }
+  .qr svg {
+    display: block; width: 7.5em; height: 7.5em; margin: 0 auto .3em;
+    border-radius: 4px; outline: 2px solid var(--straw);
+  }
+  .qr a { color: var(--ink-2); }
 
-  /* tall frame (fullscreen monitor scene): bubble above a big panda */
+  /* tall frame (fullscreen monitor scene): bubble above a big goat */
   @container (min-height: 320px) {
-    .panda-row { flex-direction: column-reverse; gap: clamp(14px, 3.5cqh, 40px); padding-block: 6cqh; }
-    .panda-row svg { width: min(40cqw, 38cqh); }
-    .bubble { font-size: clamp(14px, min(2cqw, 3.3cqh), 34px); max-width: min(92cqw, 42em); }
+    .goat-row { flex-direction: column-reverse; gap: clamp(14px, 3cqh, 36px); padding-block: 4cqh; }
+    .goat svg { width: min(34cqw, 30cqh); }
+    .standing { font-size: clamp(12px, min(1.6cqw, 2.4cqh), 26px); }
+    .bubble { font-size: clamp(13px, min(1.8cqw, 2.8cqh), 30px); max-width: min(94cqw, 50em); }
+    .qr svg { width: 9em; height: 9em; }
     .bubble::before {
       left: 50%; top: 100%;
       border: .7em solid transparent;
@@ -64,73 +93,186 @@
       transform: translateX(-50%);
     }
   }
-  .panda-row svg { animation: bob 3.8s ease-in-out infinite alternate; }
-  @keyframes bob { from { transform: translateY(3px); } to { transform: translateY(-3px); } }
-  /* a friendly wave from the right paw, pivoting at the shoulder */
-  .wave { transform-box: view-box; transform-origin: 80px 78px; animation: wave 2.4s ease-in-out infinite; }
-  @keyframes wave {
-    0%, 55%, 100% { transform: rotate(0deg); }
-    65% { transform: rotate(-14deg); }
-    75% { transform: rotate(6deg); }
-    85% { transform: rotate(-10deg); }
+  /* big landscape frame (cell opened alone, fullscreen on a wide screen):
+     goat on the left, the bubble stretches across the rest of the width */
+  @container (min-height: 320px) and (min-aspect-ratio: 4/3) {
+    .goat-row { flex-direction: row; gap: 3cqw; padding: 5cqh 4cqw; }
+    .goat svg { width: min(25cqw, 58cqh); }
+    .standing { font-size: clamp(12px, min(1.5cqw, 3cqh), 30px); }
+    .bubble {
+      flex: 1; max-width: none; padding: 1.1em 1.4em;
+      font-size: clamp(13px, min(1.75cqw, 3.4cqh), 40px);
+    }
+    .body { gap: 2em; margin-top: .7em; }
+    .bubble li { margin-bottom: .7em; }
+    .qr { font-size: .7em; }
+    .qr svg { width: 13em; height: 13em; }
+    .bubble::before {
+      left: -.7em; top: 2.2em; transform: none;
+      border: .7em solid transparent;
+      border-left: 0;
+      border-right-color: var(--line);
+    }
   }
-  @media (prefers-reduced-motion: reduce) { .panda-row svg, .wave { animation: none; } }
+  .bubble .short { display: none; }
+  /* grid tile (short frame): short titles, venue inline, compact QR */
+  @container (max-height: 319px) {
+    .goat svg { width: min(24cqw, 52cqh); }
+    .bubble { font-size: clamp(8px, min(2.7cqw, 5.2cqh), 14px); }
+    .bubble .long { display: none; }
+    .bubble .short { display: inline; }
+    .bubble .title { display: inline; }
+    .bubble .venue { white-space: normal; }
+    .bubble .venue::before { content: " · "; color: var(--ink-3); }
+    .bubble li { margin-bottom: .3em; }
+    .body { gap: .6em; }
+    .qr { font-size: .75em; }
+    .qr svg { width: 6em; height: 6em; }
+    .qr a { display: none; }
+  }
+  @container (max-height: 319px) and (max-width: 360px) {
+    .goat { display: none; }
+    .bubble::before { display: none; }
+  }
+
+  .goat svg { animation: sway 4.5s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  @keyframes sway { from { transform: rotate(-.8deg); } to { transform: rotate(.8deg); } }
+  /* ribbon tassels on the neck flutter in the wind */
+  .tassel { transform-box: fill-box; transform-origin: 50% 0; animation: flutter 1.8s ease-in-out infinite alternate; }
+  @keyframes flutter { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .goat svg, .tassel, .snow i { animation: none; }
+    .snow { display: none; }
+  }
 </style>
 </head>
 <body>
+<div class="snow" aria-hidden="true"></div>
 <main class="stage">
-  <div class="panda-row">
-    <svg viewBox="-8 0 116 112" role="img" aria-label="A happy black and white panda waving and holding a sprout">
-      <!-- ears -->
-      <circle cx="21" cy="19" r="13" fill="#0a0a0a"/>
-      <circle cx="79" cy="19" r="13" fill="#0a0a0a"/>
-      <circle cx="21" cy="19" r="6" fill="#2b2b2b"/>
-      <circle cx="79" cy="19" r="6" fill="#2b2b2b"/>
-      <!-- a patch of grass to stand on -->
-      <ellipse cx="50" cy="105" rx="40" ry="5.5" fill="#1f9e57" opacity=".35"/>
-      <path d="M16 105 l2 -5 l2 5 M80 105 l2 -6 l2 6 M86 106 l1.5 -4 l1.5 4" stroke="#35e07c" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- feet -->
-      <ellipse cx="35" cy="102" rx="11" ry="7" fill="#0a0a0a"/>
-      <ellipse cx="65" cy="102" rx="11" ry="7" fill="#0a0a0a"/>
-      <!-- body + belly -->
-      <ellipse cx="50" cy="85" rx="29" ry="21" fill="#f4f4f4"/>
-      <ellipse cx="50" cy="89" rx="16" ry="12" fill="#e4e4e4"/>
-      <!-- right arm, waving (behind the head, raised out to the side) -->
-      <g class="wave">
-        <ellipse cx="92" cy="66" rx="7.5" ry="12" fill="#0a0a0a" transform="rotate(-40 92 66)"/>
-      </g>
-      <!-- head -->
-      <ellipse cx="50" cy="44" rx="38" ry="33" fill="#f4f4f4"/>
-      <!-- eye patches, tilted like a real panda's -->
-      <ellipse cx="34" cy="46" rx="10" ry="12.5" fill="#0a0a0a" transform="rotate(35 34 46)"/>
-      <ellipse cx="66" cy="46" rx="10" ry="12.5" fill="#0a0a0a" transform="rotate(-35 66 46)"/>
-      <!-- sprout held out in the left paw ("touch grass") -->
-      <path d="M13 84 C11 76 9 70 7 62" stroke="#35e07c" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M7 63 C1 62 -2 57 -1 53 C4 53 7 57 7 63 Z" fill="#35e07c"/>
-      <path d="M7 63 C10 58 15 57 18 59 C16 63 12 65 7 63 Z" fill="#1f9e57"/>
-      <ellipse cx="15" cy="84" rx="8" ry="11" fill="#0a0a0a" transform="rotate(40 15 84)"/>
-      <!-- happy closed eyes ^ ^ -->
-      <path d="M29.5 48 Q34 42 38.5 48" stroke="#f4f4f4" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M61.5 48 Q66 42 70.5 48" stroke="#f4f4f4" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <!-- rosy cheeks -->
-      <ellipse cx="25" cy="59" rx="6" ry="3.6" fill="#ff9fb2" opacity=".6"/>
-      <ellipse cx="75" cy="59" rx="6" ry="3.6" fill="#ff9fb2" opacity=".6"/>
-      <!-- nose -->
-      <path d="M45.5 54 Q50 51.5 54.5 54 Q53.5 58 50 59 Q46.5 58 45.5 54 Z" fill="#0a0a0a"/>
-      <!-- open smile with a little tongue -->
-      <path d="M43 61 Q50 62.5 57 61 Q56 69 50 69.5 Q44 69 43 61 Z" fill="#2a1414"/>
-      <path d="M46 66.8 Q50 63.8 54 66.8 Q52.5 69.3 50 69.4 Q47.5 69.3 46 66.8 Z" fill="#ff7f96"/>
-    </svg>
+  <div class="goat-row">
+    <div class="goat">
+      <svg viewBox="0 0 160 150" role="img" aria-label="The Gävle Goat: a big straw Yule goat tied with red ribbons, standing in the snow">
+        <defs>
+          <!-- woven straw: gold base with darker diagonal strands -->
+          <pattern id="straw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+            <rect width="6" height="6" fill="#e7b04b"/>
+            <path d="M0 1.5h6M0 4.5h6" stroke="#b37a26" stroke-width=".9" opacity=".75"/>
+            <path d="M1 3h3" stroke="#f6d48a" stroke-width=".6" opacity=".8"/>
+          </pattern>
+          <pattern id="straw-v" width="5" height="6" patternUnits="userSpaceOnUse">
+            <rect width="5" height="6" fill="#d9a03e"/>
+            <path d="M1 0v6M3.5 0v6" stroke="#a96f20" stroke-width=".8" opacity=".7"/>
+          </pattern>
+        </defs>
+        <!-- snowy ground -->
+        <ellipse cx="82" cy="138" rx="74" ry="10" fill="#eef3fb" opacity=".9"/>
+        <ellipse cx="60" cy="136" rx="30" ry="5" fill="#ffffff"/>
+        <!-- far legs (slightly darker, behind) -->
+        <rect x="58" y="86" width="10" height="48" rx="2" fill="url(#straw-v)" opacity=".8"/>
+        <rect x="112" y="86" width="10" height="48" rx="2" fill="url(#straw-v)" opacity=".8"/>
+        <!-- tail tuft -->
+        <path d="M128 60 q12 -6 14 -16 q-2 10 -10 18 z" fill="url(#straw)"/>
+        <!-- body -->
+        <rect x="38" y="52" width="94" height="40" rx="16" fill="url(#straw)" stroke="#9b6a1f" stroke-width="1"/>
+        <!-- near legs -->
+        <rect x="44" y="84" width="11" height="52" rx="2" fill="url(#straw-v)" stroke="#9b6a1f" stroke-width=".8"/>
+        <rect x="100" y="84" width="11" height="52" rx="2" fill="url(#straw-v)" stroke="#9b6a1f" stroke-width=".8"/>
+        <!-- red ribbon bands on legs and body -->
+        <g fill="#d0172f">
+          <rect x="43" y="98" width="13" height="4"/><rect x="43" y="122" width="13" height="4"/>
+          <rect x="99" y="98" width="13" height="4"/><rect x="99" y="122" width="13" height="4"/>
+          <rect x="57" y="104" width="12" height="3.5" opacity=".8"/><rect x="111" y="104" width="12" height="3.5" opacity=".8"/>
+          <path d="M66 52.5 h6 v39 h-6 z"/><path d="M104 52.5 h6 v39 h-6 z"/>
+        </g>
+        <!-- neck -->
+        <path d="M40 66 L30 30 L50 26 L60 58 Z" fill="url(#straw)" stroke="#9b6a1f" stroke-width="1" stroke-linejoin="round"/>
+        <!-- neck ribbon + tassels -->
+        <path d="M33 44 L53 39 L55 45 L35 50 Z" fill="#d0172f"/>
+        <g class="tassel"><path d="M44 47 l-3 12 l4 -2 l2 3 z" fill="#d0172f"/></g>
+        <!-- horns: long, sweeping back -->
+        <path d="M34 14 C38 2 54 -2 64 6 C56 2 46 6 41 17 Z" fill="url(#straw)" stroke="#9b6a1f" stroke-width=".9"/>
+        <path d="M40 16 C46 6 60 4 68 12 C60 8 50 12 46 20 Z" fill="url(#straw)" stroke="#9b6a1f" stroke-width=".9"/>
+        <path d="M41 9 l4 3 M50 4 l2 4 M58 4 l0 4" stroke="#d0172f" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- ear -->
+        <path d="M44 22 q12 -2 16 6 q-10 2 -16 -2 z" fill="url(#straw)" stroke="#9b6a1f" stroke-width=".8"/>
+        <!-- head + snout, facing left -->
+        <path d="M28 16 Q44 12 46 26 Q46 36 34 38 L14 40 Q6 38 8 31 Q12 22 28 16 Z" fill="url(#straw)" stroke="#9b6a1f" stroke-width="1" stroke-linejoin="round"/>
+        <!-- beard -->
+        <path d="M16 39 l2 10 l3 -8 l3 9 l2 -10 z" fill="url(#straw-v)"/>
+        <!-- eye, nostril, smile -->
+        <circle cx="31" cy="24.5" r="2.1" fill="#2a1606"/>
+        <circle cx="31.7" cy="23.8" r=".6" fill="#fff"/>
+        <ellipse cx="11.5" cy="31" rx="1.4" ry="1" fill="#6b4210"/>
+        <path d="M13 35.5 q5 2.5 10 0" stroke="#6b4210" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <!-- snow resting on the back and horns -->
+        <path d="M46 53 q10 -5 22 -1 q12 -4 24 0 q14 -4 28 1 q-4 3 -12 2 q-14 2 -26 0 q-12 2 -24 1 q-8 0 -12 -3 z" fill="#ffffff" opacity=".92"/>
+        <path d="M52 5 q6 -3 11 1 q-5 1 -11 -1 z" fill="#ffffff" opacity=".9"/>
+      </svg>
+      <div class="standing" id="standing"></div>
+    </div>
     <div class="bubble">
-      <span class="hi">I have two tasks for you today:</span>
-      <ol>
-        <li>Remember to go and touch grass throughout your day 🌱</li>
-        <li>Read my newest paper: <span class="title">Smart Contract Invariants
-            Protect Against Cybercriminals!</span><br>
-            <a href="https://arxiv.org/pdf/2608.13191" target="_blank" rel="noopener">arxiv.org/pdf/2608.13191</a></li>
-      </ol>
+      <span class="hi"><b>God jul!</b> 🐐 Here are my top 3 papers:</span>
+      <div class="body">
+        <ol>
+          <li><a href="https://arxiv.org/abs/2608.13191" target="_blank" rel="noopener">
+            <span class="title"><span class="long">Smart Contract Invariants Protect Against Cybercriminals</span><span class="short">Invariants vs. cybercriminals</span></span>
+            <span class="venue">arXiv 2026</span></a></li>
+          <li><a href="https://arxiv.org/abs/2511.02780" target="_blank" rel="noopener">
+            <span class="title"><span class="long">PoCo: Agentic Proof-of-Concept Exploit Generation for Smart Contracts</span><span class="short">PoCo: agentic exploit generation</span></span>
+            <span class="venue">ACM TOSEM 2026</span></a></li>
+          <li><a href="https://doi.org/10.1109/TSE.2025.3618123" target="_blank" rel="noopener">
+            <span class="title"><span class="long">Do Automated Fixes Truly Mitigate Smart Contract Exploits?</span><span class="short">Do automated fixes really fix?</span></span>
+            <span class="venue">IEEE TSE 2025</span></a></li>
+        </ol>
+        <div class="qr">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" role="img" aria-label="QR code to sofiabobadilla.github.io" class="segno"><path fill="#fff4dc" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#2a1606" shape-rendering="crispEdges" d="M2 2.5h7m2 0h1m1 0h3m2 0h5m1 0h7m-29 1h1m5 0h1m2 0h1m2 0h4m2 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h3m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h3m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h5m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h7m2 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h2m2 0h1m2 0h2m1 0h1m-21 1h1m2 0h1m1 0h2m1 0h5m2 0h2m2 0h1m1 0h1m1 0h1m-24 1h4m1 0h1m1 0h3m1 0h1m2 0h2m4 0h3m2 0h1m2 0h1m-29 1h4m1 0h2m1 0h2m8 0h3m2 0h5m-26 1h3m3 0h1m5 0h2m2 0h2m4 0h1m1 0h2m-27 1h2m1 0h4m2 0h1m5 0h2m1 0h4m2 0h1m1 0h2m-29 1h2m2 0h2m4 0h1m1 0h1m2 0h7m-21 1h1m1 0h1m2 0h1m1 0h2m1 0h1m5 0h1m2 0h1m1 0h2m1 0h4m-28 1h4m2 0h5m1 0h2m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m-28 1h1m1 0h5m1 0h1m4 0h3m1 0h1m2 0h2m5 0h1m-20 1h5m4 0h1m3 0h3m1 0h1m2 0h1m-29 1h1m2 0h1m1 0h2m1 0h2m3 0h1m4 0h1m1 0h2m1 0h1m3 0h2m-27 1h1m1 0h1m3 0h1m1 0h1m2 0h1m3 0h1m2 0h1m3 0h1m2 0h2m-29 1h1m5 0h1m1 0h2m1 0h2m1 0h3m3 0h5m1 0h1m-19 1h6m2 0h5m3 0h1m1 0h3m-29 1h7m2 0h1m2 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m3 0h3m-27 1h1m1 0h3m1 0h1m3 0h3m1 0h4m2 0h5m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h6m-28 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m5 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h2m2 0h2m1 0h3m2 0h1m2 0h1m-28 1h7m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1"/></svg>
+          <a href="https://sofiabobadilla.github.io/" target="_blank" rel="noopener">sofiabobadilla.github.io</a>
+        </div>
+      </div>
     </div>
   </div>
 </main>
+<script>
+  // Snowfall: a handful of flakes with random size, speed and drift.
+  (function () {
+    var snow = document.querySelector('.snow');
+    for (var i = 0; i < 40; i++) {
+      var f = document.createElement('i');
+      var s = 1.5 + Math.random() * 3.5;
+      f.style.width = f.style.height = s + 'px';
+      f.style.left = (Math.random() * 100) + 'vw';
+      f.style.opacity = (.35 + Math.random() * .6).toFixed(2);
+      f.style.setProperty('--drift', ((Math.random() - .5) * 12).toFixed(1) + 'vw');
+      f.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + 's';
+      f.style.animationDelay = (-Math.random() * 16).toFixed(1) + 's';
+      snow.appendChild(f);
+    }
+  })();
+
+  // The goat goes up on the first Sunday of Advent and comes down after
+  // Christmas. Count the days it has (so far) survived.
+  (function () {
+    var el = document.getElementById('standing');
+    function advent(year) {           // first Sunday of Advent: Sunday in Nov 27 – Dec 3
+      var d = new Date(year, 10, 27);
+      d.setDate(27 + (7 - d.getDay()) % 7);
+      return d;
+    }
+    function render() {
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var y = today.getMonth() === 0 ? today.getFullYear() - 1 : today.getFullYear();
+      var start = advent(y), end = new Date(y + 1, 0, 6);
+      if (today >= start && today <= end) {
+        var n = Math.round((today - start) / 864e5) + 1;
+        el.textContent = 'Still standing: day ' + n + ' 🔥🚫';
+      } else {
+        el.textContent = 'Back on the first Sunday of Advent';
+      }
+    }
+    render();
+    setInterval(render, 60 * 60 * 1000);
+  })();
+</script>
 </body>
 </html>
