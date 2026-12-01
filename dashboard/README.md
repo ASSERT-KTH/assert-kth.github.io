@@ -39,6 +39,10 @@ monitor.
 
   A thin progress strip at the bottom shows the current scene and what comes
   next. Override the scene length for testing with `&secs=10` (seconds).
+- **Christmas mode**: from 1 December to 6 January the board snows, the
+  ASSERT wordmark wears a santa hat, and a reindeer gallops along the scene
+  progress bar (now a candy-cane stripe). Force it with `?xmas=1`, or turn
+  it off with `?xmas=0`.
 
 ## How a member adds their cell
 
