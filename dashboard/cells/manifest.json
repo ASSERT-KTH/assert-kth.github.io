@@ -49,7 +49,7 @@
       "id": "frank",
       "name": "Frank Garcia",
       "role": "PhD",
-      "cell": false,
+      "cell": true,
       "image": "/img/people/frankrg.jpeg"
     },
     {
