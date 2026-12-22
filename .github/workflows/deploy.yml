@@ -31,6 +31,8 @@ jobs:
     
       - name: Build
         id: build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: make
 
       - name: Deploy

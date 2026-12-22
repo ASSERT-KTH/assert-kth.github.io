@@ -28,3 +28,5 @@ jobs:
           bundler-cache: true
       - run: pip install bibble pyyaml
       - run: make
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

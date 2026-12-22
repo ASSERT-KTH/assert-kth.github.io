@@ -54,7 +54,7 @@ The fields used in `_data/people.yml` are:
 - `arxiv_name:` The author name to search on arXiv. Leave it out when other arXiv authors have the same name: the papers are then found through co-authors.
 - `from:`, `until:` Years in the team. `until` is mandatory for alumni: only papers that first appeared in that period are listed.
 
-Links to code repositories are in neither source, unless the arXiv abstract has one: they are in `_data/code.yml`.
+Links to code repositories come from the `CITATION.cff` files of the public ASSERT-KTH repositories: the paper in `preferred-citation`, and further papers in `references`, are matched by DOI, arXiv identifier or title. `_data/code.yml` is the fallback, for repositories elsewhere. Reading `CITATION.cff` needs a GitHub token (`GITHUB_TOKEN=$(gh auth token) make`); without one, the build only uses the fallback.
 
 Author names on the page link to Google Scholar profiles listed in `_data/scholar.yml`, keyed by the name as it appears on the page. Authors without an entry are shown as plain text; add a line to link one.
 

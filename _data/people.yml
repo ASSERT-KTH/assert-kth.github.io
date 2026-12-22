@@ -27,6 +27,7 @@ julien:
     keywords: [reproducible builds, Nix, software supply chain, build integrity, Linux distributions]
     diva_id: u1otdgsb
     arxiv_name: "Julien Malka"
+    from: 2025
 
 carmine:
     display_name: "Carmine Cesarano"
@@ -37,6 +38,7 @@ carmine:
     keywords: [AI supply chain, AI bill of materials, provenance, runtime enforcement, sandboxing]
     diva_id: u1hdm0wp
     arxiv_name: "Carmine Cesarano"
+    from: 2025
 
 javierron:
     display_name: "Javier Ron"

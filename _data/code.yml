@@ -1,6 +1,6 @@
-# Code repositories of the papers on the publications page, added by
-# bib/fetch-pubs.py. DiVA and arXiv have no field for them. A github.com link in
-# the arXiv abstract is found automatically: add a line only for other papers.
+# Code repositories of papers on the publications page, for the repositories
+# that cannot say it themselves. For a repository of ASSERT-KTH, do not add a line
+# here: describe the paper in its CITATION.cff, bib/fetch-pubs.py reads it.
 #
 # Key: arXiv identifier without version or, for a paper not on arXiv, its DOI.
 # Bootstrapping Coding Agents: The Specification Is the Program

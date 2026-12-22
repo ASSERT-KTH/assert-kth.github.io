@@ -10,7 +10,10 @@ The team is _data/people.yml, whose fields used here are, per person:
     A paper counts if it first appeared in that period.
 
 A paper in both sources is listed once: venue, year and DOI from DiVA, arXiv
-link from arXiv, code link from the arXiv abstract or _data/code.yml. Any failure exits non-zero, so that the build stops
+link from arXiv. The code link comes from the CITATION.cff files of the public
+repositories of ASSERT-KTH, else from _data/code.yml, else from the arXiv
+abstract. Reading CITATION.cff needs a GitHub token in GITHUB_TOKEN or GH_TOKEN;
+without one it is skipped, with a warning. Any failure exits non-zero, so that the build stops
 and the online site stays as it is.
 
 Usage: python3 bib/fetch-pubs.py [OUTPUT]      (needs pyyaml)
@@ -20,6 +23,7 @@ from __future__ import annotations
 import csv
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -37,6 +41,8 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DIVA = "https://kth.diva-portal.org/smash/export.jsf"
 ARXIV = "https://export.arxiv.org/api/query"
+GITHUB = "https://api.github.com/graphql"
+GITHUB_ORG = "ASSERT-KTH"
 MIN_YEAR = 2018
 MAX_RESULTS = 2000
 # DiVA publication types that are research papers -> BibTeX type
@@ -64,15 +70,18 @@ class Paper:
 
 
 def get(url: str, params: dict[str, object]) -> str:
-    req = urllib.request.Request(url + "?" + urllib.parse.urlencode(params),
-                                 headers={"User-Agent": "Mozilla/5.0"})
+    return fetch(urllib.request.Request(url + "?" + urllib.parse.urlencode(params),
+                                        headers={"User-Agent": "Mozilla/5.0"}))
+
+
+def fetch(req: urllib.request.Request) -> str:
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read().decode("utf-8-sig")
         except (urllib.error.URLError, TimeoutError) as e:
             if attempt == 2:
-                raise SystemExit(f"fetch-pubs: {url}: {e}")
+                raise SystemExit(f"fetch-pubs: {req.full_url.split('?')[0]}: {e}")
             time.sleep(5 * (attempt + 1))
     raise AssertionError
 
@@ -194,11 +203,68 @@ def merge(papers: list[Paper]) -> list[Paper]:
     return out
 
 
-def add_code(papers: list[Paper], code: dict[str, str]) -> None:
+def paper_keys(work: object) -> set[str]:
+    """DOI, arXiv identifier and title of a work described in a CITATION.cff."""
+    if not isinstance(work, dict):
+        return set()
+    ids = [i.get("value") for i in work.get("identifiers") or [] if isinstance(i, dict)]
+    values = [str(v) for v in [work.get("doi"), work.get("url"), *ids] if v]
+    keys = {re.sub(r"^https?://(dx\.)?doi\.org/", "", v.lower()) for v in values}
+    for v in values:
+        keys |= {m.lower() for m in re.findall(r"(?i)arxiv(?:\.org/(?:abs|pdf)/|[:.])(\d{4}\.\d{4,5})", v)}
+    return keys | {norm(str(work.get("title") or ""))} - {""}
+
+
+def from_citation_files() -> dict[str, str]:
+    """Paper key -> repository, from the CITATION.cff of each repository.
+
+    The paper of a repository is its `preferred-citation`; more papers go in
+    `references`, which only count when no repository prefers that paper.
+    """
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if not token:
+        print("fetch-pubs: no GITHUB_TOKEN, CITATION.cff files not read", file=sys.stderr)
+        return {}
+    query = """query($org: String!, $after: String) { organization(login: $org) {
+        repositories(first: 50, after: $after, privacy: PUBLIC, isFork: false, orderBy: {field: NAME, direction: ASC}) {
+          pageInfo { hasNextPage endCursor }
+          nodes { url cff: object(expression: "HEAD:CITATION.cff") { ... on Blob { text } } } } } }"""
+    preferred: dict[str, str] = {}
+    others: dict[str, str] = {}
+    after = None
+    while True:
+        body = json.dumps({"query": query, "variables": {"org": GITHUB_ORG, "after": after}}).encode()
+        answer = json.loads(fetch(urllib.request.Request(GITHUB, body, {"Authorization": f"Bearer {token}"})))
+        if answer.get("errors"):
+            raise SystemExit(f"fetch-pubs: GitHub: {answer['errors']}")
+        repos = answer["data"]["organization"]["repositories"]
+        for r in repos["nodes"]:
+            if not r["cff"]:
+                continue
+            try:
+                cff = yaml.safe_load(r["cff"]["text"])
+            except yaml.YAMLError:
+                cff = None
+            if not isinstance(cff, dict):
+                print(f"fetch-pubs: invalid CITATION.cff in {r['url']}", file=sys.stderr)
+                continue
+            for k in paper_keys(cff.get("preferred-citation")) or paper_keys(cff):
+                preferred.setdefault(k, r["url"])
+            for ref in cff.get("references") or []:
+                for k in paper_keys(ref):
+                    others.setdefault(k, r["url"])
+        if not repos["pageInfo"]["hasNextPage"]:
+            return {**others, **preferred}
+        after = repos["pageInfo"]["endCursor"]
+
+
+def add_code(papers: list[Paper], *sources: dict[str, str]) -> None:
+    """Set the code link from the first of `sources` that knows the paper."""
     for p in papers:
-        for key in (p.fields.get("arxiv_id"), p.fields.get("doi", "").lower()):
-            if key in code:
-                p.fields["code_url"] = code[key]
+        keys = [p.fields.get("doi", "").lower(), p.fields.get("arxiv_id", ""), norm(p.title)]
+        url = next((s[k] for s in sources for k in keys if k and k in s), None)
+        if url:
+            p.fields["code_url"] = url
 
 
 def in_team(p: Paper, people: dict) -> bool:
@@ -230,7 +296,7 @@ def main() -> None:
     diva.sort(key=lambda p: (p.type == "techreport", -p.year))  # published versions first
     papers = [p for p in merge(diva + arxiv) if p.year >= MIN_YEAR and in_team(p, people)]
     code = yaml.safe_load((ROOT / "_data" / "code.yml").read_text(encoding="utf-8"))
-    add_code(papers, {k.lower(): v for k, v in code.items()})
+    add_code(papers, from_citation_files(), {k.lower(): v for k, v in code.items()})
     out.write_text(bibtex(sorted(papers, key=order)), encoding="utf-8")
 
 
