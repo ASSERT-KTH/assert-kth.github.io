@@ -10,6 +10,7 @@ highlighter: pygments
 permalink: /blog/:year/:month/:day/:title.html
 
 # Sections on the "people" page. `label` is the role of one person, shown on the dashboard.
+# `empty` (optional, HTML) is shown when nobody has the role.
 roles:
   - key: faculty
     name: Faculty
@@ -21,6 +22,7 @@ roles:
   - key: engineer
     name: Research Engineers
     label: Research Engineer
+    empty: 'None at the moment, <a href="mailto:monperrus@kth.se?subject=Research%20engineer%20at%20ASSERT">would you like to become one?</a>'
   - key: research-assistant
     name: Research Assistants
     label: Research Assistant

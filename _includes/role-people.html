@@ -5,12 +5,17 @@
     {% if role.key == role-key %}
         <h3 class="pt-3"> {{ role.name }} </h3>
         <div class="role {{ role.key }}">
+            {% assign members = 0 %}
             {% for item in site.data.people %}
                 {% assign person = item[1] %}
                 {% if person.role == role.key %}
+                    {% assign members = members | plus: 1 %}
                     {% include person.html person=person image=include.image %}
                 {% endif %}
             {% endfor %}
+            {% if members == 0 and role.empty %}
+                <p>{{ role.empty }}</p>
+            {% endif %}
         </div>
     {% endif %}
 {% endfor %}
