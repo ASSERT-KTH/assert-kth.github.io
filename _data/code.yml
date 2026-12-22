@@ -19,8 +19,6 @@
 "2407.18760": "https://github.com/chains-project/maven-hijack-poc"
 # Software Bills of Materials in Maven Central
 "2501.13832": "https://zenodo.org/records/10047561"
-# Gradient-Based Program Repair: Fixing Bugs in Continuous Program Spaces
-"2505.17703": "https://github.com/ASSERT-KTH/RASPing"
 # Breaking-Good: Explaining Breaking Dependency Updates with Build Analysis
 "2407.03880": "https://github.com/chains-project/breaking-good"
 # BUMP: A Benchmark of Reproducible Breaking Dependency Updates
