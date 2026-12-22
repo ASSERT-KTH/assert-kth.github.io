@@ -215,6 +215,12 @@ def paper_keys(work: object) -> set[str]:
     return keys | {norm(str(work.get("title") or ""))} - {""}
 
 
+def code_of(work: object, repo: str) -> str:
+    """The `repository-code` of the work, e.g. a folder of `repo`, else `repo`."""
+    url = work.get("repository-code") if isinstance(work, dict) else None
+    return url if isinstance(url, str) and url.startswith("https://") else repo
+
+
 def from_citation_files() -> dict[str, str]:
     """Paper key -> repository, from the CITATION.cff of each repository.
 
@@ -248,11 +254,12 @@ def from_citation_files() -> dict[str, str]:
             if not isinstance(cff, dict):
                 print(f"fetch-pubs: invalid CITATION.cff in {r['url']}", file=sys.stderr)
                 continue
-            for k in paper_keys(cff.get("preferred-citation")) or paper_keys(cff):
-                preferred.setdefault(k, r["url"])
+            paper = cff.get("preferred-citation")
+            for k in paper_keys(paper) or paper_keys(cff):
+                preferred.setdefault(k, code_of(paper, r["url"]))
             for ref in cff.get("references") or []:
                 for k in paper_keys(ref):
-                    others.setdefault(k, r["url"])
+                    others.setdefault(k, code_of(ref, r["url"]))
         if not repos["pageInfo"]["hasNextPage"]:
             return {**others, **preferred}
         after = repos["pageInfo"]["endCursor"]
