@@ -9,7 +9,7 @@ highlighter: pygments
 # The path structure for blog posts.
 permalink: /blog/:year/:month/:day/:title.html
 
-# Sections on the "people" page.
+# Sections on the "people" page. `label` is the role of one person, shown on the dashboard.
 roles:
   - key: faculty
     name: Faculty
@@ -17,10 +17,13 @@ roles:
     name: PostDoc
   - key: grad
     name: Graduate Students
+    label: PhD
   - key: engineer
     name: Research Engineers
+    label: Research Engineer
   - key: research-assistant
     name: Research Assistants
+    label: Research Assistant
       #  - key: ugrad
       #    name: Undergraduate Students
       #  - key: ugrad-alum

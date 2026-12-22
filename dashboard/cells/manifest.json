@@ -1,111 +1,31 @@
+---
+layout: null
+# Generated at build time: the team roster is _data/people.yml, the role labels
+# are in _config.yml, and a member has a cell if cells/<id>/index.html exists.
+---
+{%- assign sep = "" -%}
 {
   "team": "ASSERT — AweSome Software Engineering Research Team",
   "university": "KTH Royal Institute of Technology",
   "department": "Division of Theoretical Computer Science (TCS)",
   "members": [
+{%- for item in site.data.people -%}
+  {%- assign id = item[0] -%}
+  {%- assign person = item[1] -%}
+  {%- if person.role contains "alum" -%}{%- continue -%}{%- endif -%}
+  {%- assign role = site.roles | where: "key", person.role | first -%}
+  {%- assign cell_path = "/dashboard/cells/" | append: id | append: "/index.html" -%}
+  {%- assign cell_file = site.static_files | where: "path", cell_path | first -%}
+  {{ sep }}
     {
-      "id": "benoit",
-      "name": "Benoit Baudry",
-      "role": "Faculty",
-      "cell": false,
-      "image": "/img/people/benoit.jpeg"
-    },
-    {
-      "id": "martin",
-      "name": "Martin Monperrus",
-      "role": "Faculty",
-      "cell": true,
-      "image": "/img/people/martin.jpg"
-    },
-    {
-      "id": "julien",
-      "name": "Julien Malka",
-      "role": "PostDoc",
-      "cell": false,
-      "image": "/img/people/julien.jpeg"
-    },
-    {
-      "id": "carmine",
-      "name": "Carmine Cesarano",
-      "role": "PostDoc",
-      "cell": false,
-      "image": "/img/people/carmine.jpeg"
-    },
-    {
-      "id": "javierron",
-      "name": "Javier Ron",
-      "role": "PostDoc",
-      "cell": true,
-      "image": "/img/people/javierron.png"
-    },
-    {
-      "id": "yuxin",
-      "name": "Yuxin Liu",
-      "role": "PhD",
-      "cell": false,
-      "image": "/img/people/yuxin.jpeg"
-    },
-    {
-      "id": "frank",
-      "name": "Frank Garcia",
-      "role": "PhD",
-      "cell": true,
-      "image": "/img/people/frankrg.jpeg"
-    },
-    {
-      "id": "aman",
-      "name": "Aman Sharma",
-      "role": "PhD",
-      "cell": true,
-      "image": "/img/people/aman.jpeg"
-    },
-    {
-      "id": "andre",
-      "name": "André Silva",
-      "role": "PhD",
-      "cell": true,
-      "image": "/img/people/andre.jpeg"
-    },
-    {
-      "id": "sofia",
-      "name": "Sofia Bobadilla",
-      "role": "PhD",
-      "cell": true,
-      "image": "/img/people/sofia.jpg"
-    },
-    {
-      "id": "vivi",
-      "name": "Vivi Andersson",
-      "role": "PhD",
-      "cell": true,
-      "image": "/img/people/vivi.png"
-    },
-    {
-      "id": "raphina",
-      "name": "Raphina Liu",
-      "role": "PhD",
-      "cell": true,
-      "image": "/img/people/raphina.jpeg"
-    },
-    {
-      "id": "yogya",
-      "name": "Yogya Gamage",
-      "role": "PhD",
-      "cell": false
-    },
-    {
-      "id": "piyusha",
-      "name": "Piyusha Patil",
-      "role": "Research Assistant",
-      "cell": false,
-      "image": "/img/people/piyusha.jpg"
-    },
-    {
-      "id": "sinvel",
-      "name": "Singvalliyappa Velayutham",
-      "role": "Research Assistant",
-      "cell": true,
-      "image": "/img/people/sinvel.jpg"
+      "id": {{ id | jsonify }},
+      "name": {{ person.display_name | jsonify }},
+      "role": {{ role.label | default: role.name | jsonify }},
+      "keywords": {% if person.keywords %}{{ person.keywords | jsonify }}{% else %}[]{% endif %},
+      "image": {{ person.image | jsonify }},
+      "cell": {% if cell_file %}true{% else %}false{% endif %}
     }
+  {%- assign sep = "," -%}
+{%- endfor %}
   ]
 }
