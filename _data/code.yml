@@ -3,84 +3,42 @@
 # here: describe the paper in its CITATION.cff, bib/fetch-pubs.py reads it.
 #
 # Key: arXiv identifier without version or, for a paper not on arXiv, its DOI.
-# Bootstrapping Coding Agents: The Specification Is the Program
-"2603.17399": "https://github.com/ASSERT-KTH/meta-circular/"
 # Byam: Fixing Breaking Dependency Updates with Large Language Models
 "2505.07522": "https://github.com/chains-project/bacardi"
 # Maven-Lockfile: High Integrity Rebuild of Past Java Releases
 "2510.00730": "https://github.com/chains-project/maven-lockfile"
 # Proving and Rewarding Client Diversity to Strengthen Resilience of Blockchain Networks
-"2411.18401": "https://github.com/ASSERT-KTH/verifiable-client-diversity"
+"2411.18401": "https://github.com/mab-xyz/verifiable-client-diversity"
 # The Design Space of Lockfiles Across Package Managers
 "2505.04834": "https://github.com/chains-project/lockfiles-comprehensive-study"
 # Causes and Canonicalization of Unreproducible Builds in Java
 "2504.21679": "https://github.com/chains-project/reproducible-central"
 # Dirty-Waters: Detecting Software Supply Chain Smells
 "2410.16049": "https://github.com/chains-project/dirty-waters"
-# Do Automated Fixes Truly Mitigate Smart Contract Exploits?
-"2501.04600": "https://github.com/ASSERT-KTH/sb-heists"
-# Galapagos: Automated N-Version Programming with LLMs
-"2408.09536": "https://github.com/ASSERT-KTH/galapagos"
 # Maven-Hijack: Software Supply Chain Attack Exploiting Packaging Order
 "2407.18760": "https://github.com/chains-project/maven-hijack-poc"
-# Mokav: Execution-driven Differential Testing with LLMs
-"2406.10375": "https://github.com/ASSERT-KTH/mokav/"
-# RepairBench: Leaderboard of Frontier Models for Program Repair
-"2409.18952": "https://github.com/ASSERT-KTH/repairbench/"
-# RepairLLaMA: Efficient Representations and Fine-Tuned Adapters for Program Repair
-"2312.15698": "https://github.com/ASSERT-KTH/repairllama/"
-# Serializing Java Objects in Plain Code
-"2405.11294": "https://github.com/ASSERT-KTH/prodj"
 # Software Bills of Materials in Maven Central
 "2501.13832": "https://zenodo.org/records/10047561"
-# UPPERCASE IS ALL YOU NEED
-"10.5281/zenodo.20309665": "https://github.com/ASSERT-KTH/UPPERCASE_IS_ALL_YOU_NEED"
-# Most Cited Papers in Software Engineering 2013-2023
-"10.5281/zenodo.14885765": "https://github.com/ASSERT-KTH/most-cited-se-papers"
-# PoCo: Agentic Proof-of-Concept Exploit Generation for Smart Contracts
-"2511.02780": "https://github.com/ASSERT-KTH/PoCo-public"
 # Gradient-Based Program Repair: Fixing Bugs in Continuous Program Spaces
 "2505.17703": "https://github.com/ASSERT-KTH/RASPing"
 # Breaking-Good: Explaining Breaking Dependency Updates with Build Analysis
 "2407.03880": "https://github.com/chains-project/breaking-good"
 # BUMP: A Benchmark of Reproducible Breaking Dependency Updates
 "2401.09906": "https://github.com/chains-project/bump/"
-# Generative AI to Generate Test Data Generators
-"2401.17626": "https://github.com/ASSERT-KTH/lollm"
 # GitBug-Actions: Building Reproducible Bug-Fix Benchmarks with GitHub Actions
 "2310.15642": "https://github.com/gitbugactions/gitbugactions/"
-# GitBug-Java: A Reproducible Benchmark of Recent Java Bugs
-"2402.02961": "https://github.com/gitbugactions/gitbug-java/"
 # GoSurf: Identifying Software Supply Chain Attack Vectors in Go
 "2407.04442": "https://github.com/chains-project/GoSurf/"
-# ITER: Iterative Neural Repair for Multi-Location Patches
-"2304.12015": "https://github.com/ASSERT-KTH/ITER/"
-# Mimicking Production Behavior with Generated Mocks
-"2208.01321": "https://github.com/ASSERT-KTH/pankti/tree/master/rick"
-# PROZE: Generating Parameterized Unit Tests Informed by Runtime Data
-"2407.00768": "https://github.com/ASSERT-KTH/proze/"
-# Supersonic: Learning to Generate Source Code Optimizations in C/C++
-"2309.14846": "https://github.com/ASSERT-KTH/supersonic"
 # Understanding Code Understandability Improvements in Code Reviews
 "2410.21990": "https://github.com/codeupcrc/codeupcrc.github.io/"
 # WASM-MUTATE: Fast and Effective Binary Diversification for WebAssembly
 "2309.07638": "https://github.com/bytecodealliance/wasm-tools"
-# CigaR: Cost-efficient Program Repair with LLMs
-"2402.06598": "https://github.com/ASSERT-KTH/cigar"
-# Augmenting Diffs With Runtime Information
-"2212.11077": "https://github.com/ASSERT-KTH/collector-sahab"
 # Challenges of Producing Software Bill Of Materials for Java
 "2303.11102": "https://github.com/chains-project/SBOM-2023"
-# Chaos Engineering of Ethereum Blockchain Clients
-"2111.00221": "https://github.com/ASSERT-KTH/royal-chaos/tree/master/chaoseth/"
-# Highly Available Blockchain Nodes With N-Version Design
-"2303.14438": "https://github.com/ASSERT-KTH/n-eth"
 # Hyperparameter Optimization for AST Differencing
 "2011.10268": "https://github.com/martinezmatias/diff-auto-tuning"
 # Learning the Relation between Code Features and Code Transforms with Structured Prediction
 "1907.09282": "https://github.com/zhongxingyu/Seer/"
-# RICK: Generating Mocks from Production Data
-"2302.04547": "https://github.com/ASSERT-KTH/pankti/tree/master/rick/"
 # Self-Supervised Learning to Prove Equivalence Between Straight-Line Programs via Rewrite Rules
 "2109.10476": "https://github.com/SteveKommrusch/PrgEq"
 # SOBO: A Feedback Bot to Nudge Code Quality in Programming Courses
@@ -89,58 +47,16 @@
 "2212.08427": "https://github.com/ASSERT-KTH/wasm_evasion"
 # A Comprehensive Study of Code-removal Patches in Automated Program Repair
 "2012.06264": "https://github.com/repairnator/open-science-repairnator"
-# Estimating the Potential of Program Repair Search Spaces with Commit Analysis
-"2007.06986": "https://github.com/ASSERT-KTH/LighteR"
-# Exhaustive Survey of Rickrolling in Academic Literature
-"2204.06826": "https://github.com/ASSERT-KTH/rickrolling"
-# Harvesting Production GraphQL Queries to Detect Schema Faults
-"2112.08267": "https://github.com/ASSERT-KTH/autographql/"
-# Multi-Variant Execution at the Edge
-"2108.08125": "https://github.com/ASSERT-KTH/MEWE"
-# Neural Program Repair with Execution-based Backpropagation
-"2105.04123": "https://github.com/ASSERT-KTH/RewardRepair/"
-# Neural Transfer Learning for Repairing Security Vulnerabilities in C Code
-"2104.08308": "https://github.com/ASSERT-KTH/VRepair"
-# SelfAPR: Self-supervised Program Repair with Test Execution Diagnostics
-"2203.12755": "https://github.com/ASSERT-KTH/SelfAPR"
-# Sorald: Automatic Patch Suggestions for SonarQube Static Analysis Violations
-"2103.12033": "https://github.com/ASSERT-KTH/sorald/"
-# Spork: Structured Merge for Java with Formatting Preservation
-"2202.05329": "https://github.com/kth/spork/"
-# Styler: learning formatting conventions to repair Checkstyle violations
-"1904.01754": "https://github.com/kth/styler"
 # The Multibillion Dollar Software Supply Chain of Ethereum
 "2202.07029": "https://github.com/chains-project/ethereum-ssc"
-# A Comprehensive Study of Automatic Program Repair on the QuixBugs Benchmark
-"1805.03454": "https://github.com/KTH/quixbugs-experiment/"
-# A Comprehensive Study of Bloated Dependencies in the Maven Ecosystem
-"2001.07808": "https://github.com/ASSERT-KTH/depclean/"
 # A Software-Repair Robot based on Continual Learning
 "2012.06824": "https://github.com/eclipse/repairnator/tree/master/doc/"
-# Automated Classification of Overfitting Patches with Statically Extracted Code Features
-"1910.12057": "https://github.com/ASSERT-KTH/ODSExperiment"
 # Automated Patch Assessment for Program Repair at Scale
 "1909.13694": "https://zenodo.org/record/4044503"
-# CROW: Code Diversification for WebAssembly
-"2008.07185": "https://github.com/kth/slumps/tree/master/crow/"
-# Maximizing Error Injection Realism for Chaos Engineering with System Calls
-"2006.04444": "https://github.com/KTH/royal-chaos/blob/master/phoebe/"
 # Multimodal Representation for Neural Code Search
 "2107.00992": "https://github.com/jianguda/mrncs/"
-# Observability and Chaos Engineering on System Calls for Containerized Applications in Docker
-"1907.13039": "https://github.com/KTH/royal-chaos/tree/master/chaosorca/"
-# Production Monitoring to Improve Test Suites
-"2012.01198": "https://github.com/ASSERT-KTH/pankti/"
 # FixMiner: Mining Relevant Fix Patterns for Automated Program Repair
 "1810.01791": "https://github.com/SerVal-DTF/fixminer_source"
-# Java Decompiler Diversity and its Application to Meta-decompilation
-"2005.11315": "https://github.com/ASSERT-KTH/decompilercmp/"
-# On the Relevance of Cross-project Learning with Nearest Neighbours for Commit Message Generation
-"2010.01924": "https://github.com/ASSERT-KTH/simple-nngen/"
-# Superoptimization of WebAssembly Bytecode
-"2002.10213": "https://github.com/KTH/slumps/tree/master/superoptimizer/"
-# A Chaos Engineering System for Live Analysis and Falsification of Exception-handling in the JVM
-"1805.05246": "https://github.com/KTH/royal-chaos/blob/master/chaosmachine/"
 # A Journey Among Java Neutral Program Variants
 "1901.02533": "https://github.com/DIVERSIFY-project/sosiefier/"
 # A Snowballing Literature Study on Test Amplification
@@ -169,18 +85,10 @@
 "1807.05092": "https://github.com/monperrus/IntRepair"
 # Repairnator patches programs automatically
 "1910.06247": "https://github.com/eclipse/repairnator/blob/master/doc/"
-# Scalable Comparison of JavaScript V8 Bytecode Traces
-"1910.03478": "https://github.com/KTH/STRAC"
-# SequenceR: Sequence-to-Sequence Learning for End-to-End Program Repair
-"1901.01808": "https://github.com/KTH/sequencer"
 # Sorting and Transforming Program Repair Ingredients via Deep Learning Code Similarities
 "1707.04742": "https://github.com/SpoonLabs/astor"
 # The open science initiative of the Empirical Software Engineering journal
 "10.1007/s10664-019-09712-x": "https://github.com/emsejournal/openscience/"
-# The Strengths and Behavioral Quirks of Java Bytecode Decompilers
-"1908.06895": "https://github.com/ASSERT-KTH/decompilercmp"
-# TripleAgent: Monitoring, Perturbation and Failure-obliviousness for Automated Resilience Improvement in Java Applications
-"1812.10706": "https://github.com/KTH/royal-chaos/tree/master/tripleagent/"
 # Suggestions on Test Suite Improvements with Automatic Infection and Propagation Analysis
 "1909.04770": "https://github.com/STAMP-project/reneri"
 # D\&C: A Divide-and-Conquer Approach to IR-based Bug Localization
@@ -201,9 +109,5 @@
 "1811.09852": "https://github.com/eclipse/repairnator/blob/master/doc/"
 # Ultra-Large Repair Search Space with Automatically Mined Templates: the Cardumen Mode of Astor
 "1712.03854": "https://github.com/SpoonLabs/astor/"
-# The Remarkable Role of Similarity in Redundancy-based Program Repair
-"1811.05703": "https://github.com/kth-tcs/3sFix-experiments"
 # Human-competitive Patches in Automatic Program Repair with Repairnator
 "1810.05806": "https://github.com/eclipse/repairnator/blob/master/doc/"
-# The CodRep Machine Learning on Source Code Competition
-"1807.03200": "https://github.com/KTH/CodRep-competition/"
