@@ -58,28 +58,8 @@ a > .fa {
     margin: 2px 0 8px 0;
 }
 
-/* Front page news. */
-ul.news {
-
-    .date {
-        color: $gray;
-        font-weight: bold;
-    }
-
-    > li {
-        margin-top: 1em;
-    }
-}
-
-@media (min-width: 576px) {
-    .project-people { column-count: 2 }
-    .card-columns   { column-count: 2 }
-}
-
 @media (min-width: 768px) {
     .role.grad      { column-count: 2 }
-    .project-people { column-count: 3 }
-    .card-columns   { column-count: 3 }
 }
 
 .title img {

@@ -31,10 +31,7 @@
                         {% assign itemshorturl = item.link | replace:'.html','' %}
 
                         {% assign maybe-active = '' %}
-                        {% if item.title == 'Research' and page.layout == 'project' %}
-                            {% assign maybe-active = 'active' %}
-                        {% endif %}
-                        {% if itemshorturl == shorturl or is-research %}
+                        {% if itemshorturl == shorturl %}
                             {% assign maybe-active = 'active' %}
                         {% endif %}
 
