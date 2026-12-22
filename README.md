@@ -47,7 +47,7 @@ Setup
 Publication List
 ----------------
 
-The list of publications is in `bib/pubs.bib`. Typing `make` will generate `pubs.html`, which contains a pretty, sorted HTML-formatted list of papers. The public page, `publications.html`, also has a link to download the original BibTeX.
+The list of publications is in `bib/pubs.bib`. Typing `make` will generate `pubs.html`, which contains a pretty, sorted HTML-formatted list of papers. The public page is `publications.html`.
 
 `bib/pubs.bib` is itself generated: `python3 bib/update-pubs.py` downloads the BibTeX file behind [Martin Monperrus's publication list](https://www.monperrus.net/martin/publications), keeps the research papers since 2018 and rewrites `bib/pubs.bib`. Rerun it to pick up new papers, then commit the result. It needs `pybtex`, which comes with bibble.
 
