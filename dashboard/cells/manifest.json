@@ -7,105 +7,121 @@
       "id": "benoit",
       "name": "Benoit Baudry",
       "role": "Faculty",
-      "cell": false,
-      "image": "/img/people/benoit.jpeg"
+      "keywords": ["software supply chain","dependency management","software diversity","software testing","generative art"],
+      "image": "/img/people/benoit.jpeg",
+      "cell": false
     },
     {
       "id": "martin",
       "name": "Martin Monperrus",
       "role": "Faculty",
-      "cell": true,
-      "image": "/img/people/martin.jpg"
+      "keywords": ["AI for software engineering","coding agents","program repair","software supply chain","smart contracts"],
+      "image": "/img/people/martin.jpg",
+      "cell": true
     },
     {
       "id": "julien",
       "name": "Julien Malka",
       "role": "PostDoc",
-      "cell": false,
-      "image": "/img/people/julien.jpeg"
+      "keywords": ["reproducible builds","Nix","software supply chain","build integrity","Linux distributions"],
+      "image": "/img/people/julien.jpeg",
+      "cell": false
     },
     {
       "id": "carmine",
       "name": "Carmine Cesarano",
       "role": "PostDoc",
-      "cell": false,
-      "image": "/img/people/carmine.jpeg"
+      "keywords": ["AI supply chain","AI bill of materials","provenance","runtime enforcement","sandboxing"],
+      "image": "/img/people/carmine.jpeg",
+      "cell": false
     },
     {
       "id": "javierron",
       "name": "Javier Ron",
       "role": "PostDoc",
-      "cell": true,
-      "image": "/img/people/javierron.png"
+      "keywords": ["blockchain clients","zero-knowledge proofs","N-version programming","software provenance","SBOM"],
+      "image": "/img/people/javierron.png",
+      "cell": true
     },
     {
       "id": "yuxin",
       "name": "Yuxin Liu",
       "role": "PhD",
-      "cell": false,
-      "image": "/img/people/yuxin.jpeg"
+      "keywords": ["JavaScript","npm","software debloating","dependency management","dynamic analysis"],
+      "image": "/img/people/yuxin.jpeg",
+      "cell": false
     },
     {
       "id": "frank",
       "name": "Frank Garcia",
       "role": "PhD",
-      "cell": true,
-      "image": "/img/people/frankrg.jpeg"
+      "keywords": ["breaking dependency updates","program repair","LLMs for code","code transformation","Java"],
+      "image": "/img/people/frankrg.jpeg",
+      "cell": true
     },
     {
       "id": "aman",
       "name": "Aman Sharma",
       "role": "PhD",
-      "cell": true,
-      "image": "/img/people/aman.jpeg"
+      "keywords": ["software supply chain","SBOM","reproducible builds","runtime integrity","Java"],
+      "image": "/img/people/aman.jpeg",
+      "cell": true
     },
     {
       "id": "andre",
       "name": "André Silva",
       "role": "PhD",
-      "cell": true,
-      "image": "/img/people/andre.jpeg"
+      "keywords": ["machine learning for code","program repair","LLM fine-tuning","code benchmarks","latent representations"],
+      "image": "/img/people/andre.jpeg",
+      "cell": true
     },
     {
       "id": "sofia",
       "name": "Sofia Bobadilla",
       "role": "PhD",
-      "cell": true,
-      "image": "/img/people/sofia.jpg"
+      "keywords": ["smart contract security","exploit generation","AI agents","smart contract repair","invariants"],
+      "image": "/img/people/sofia.jpg",
+      "cell": true
     },
     {
       "id": "vivi",
       "name": "Vivi Andersson",
       "role": "PhD",
-      "cell": true,
-      "image": "/img/people/vivi.png"
+      "keywords": ["vulnerability analysis","vulnerability variants","exploit generation","cryptographic API misuse","Go"],
+      "image": "/img/people/vivi.png",
+      "cell": true
     },
     {
       "id": "raphina",
       "name": "Raphina Liu",
       "role": "PhD",
-      "cell": true,
-      "image": "/img/people/raphina.jpeg"
+      "keywords": ["software supply chain","smart contract dependencies","blockchain","software reliability","AI agents"],
+      "image": "/img/people/raphina.jpeg",
+      "cell": true
     },
     {
       "id": "yogya",
       "name": "Yogya Gamage",
       "role": "PhD",
+      "keywords": ["dependency management","lockfiles","SBOM","reachability analysis","test generation"],
+      "image": null,
       "cell": false
     },
     {
       "id": "piyusha",
       "name": "Piyusha Patil",
       "role": "Research Assistant",
-      "cell": false,
-      "image": "/img/people/piyusha.jpg"
+      "keywords": [],
+      "image": "/img/people/piyusha.jpg",
+      "cell": false
     },
     {
       "id": "sinvel",
       "name": "Singvalliyappa Velayutham",
       "role": "Research Assistant",
-      "cell": true,
-      "image": "/img/people/sinvel.jpg"
+      "keywords": ["RAG","distributed systems","token efficiency"],
+      "image": "/img/people/sinvel.jpg",
+      "cell": true
     }
   ]
 }
