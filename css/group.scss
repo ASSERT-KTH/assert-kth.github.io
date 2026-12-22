@@ -118,6 +118,7 @@ section {
 .person {
 
     margin-bottom: 10px;
+    break-inside: avoid;
 
     .profile {
         height: 70px;
@@ -130,6 +131,12 @@ section {
 
     .person-name {
         margin: 0;
+    }
+
+    .keywords {
+        color: #666;
+        font-size: 0.8em;
+        line-height: 1.3;
     }
 }
 

@@ -3,6 +3,7 @@
 
 Source of truth:
   - _data/people.yml: `role` (one of the keys of `roles` in _config.yml), `image`, `unix_login` per person
+  - `keywords` (optional, shown on the website): non-empty list of distinct, non-empty strings
   - infra/ssh-keys/<unix_login>.pub: one public key per line (authorized_keys format, no options)
 
 Alumni (role ending in "alum") are skipped for login/key checks. Prints nothing and exits 0 when all is fine.
@@ -38,6 +39,12 @@ def main() -> int:
         image = p.get("image")
         if image and not (ROOT / str(image).lstrip("/")).is_file():
             errors.append(f"❌ {pid}: image {image} not found")
+        if "keywords" in p:
+            kws = p["keywords"]
+            if not isinstance(kws, list) or not kws or not all(isinstance(k, str) and k.strip() for k in kws):
+                errors.append(f"❌ {pid}: keywords must be a non-empty list of strings")
+            elif len({k.lower() for k in kws}) != len(kws):
+                errors.append(f"❌ {pid}: duplicate keywords")
         if role.endswith("alum"):
             continue
         login = p.get("unix_login")

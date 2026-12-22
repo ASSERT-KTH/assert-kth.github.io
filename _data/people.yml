@@ -4,6 +4,7 @@ benoit:
     image: "/img/people/benoit.jpeg"
     webpage: "https://softwarediversity.eu/"
     unix_login: benoit
+    keywords: [software supply chain, dependency management, software diversity, software testing, generative art]
 
 martin:
     display_name: "Martin Monperrus"
@@ -11,6 +12,7 @@ martin:
     image: "/img/people/martin.jpg"
     webpage: "https://www.monperrus.net/martin/"
     unix_login: martin
+    keywords: [AI for software engineering, coding agents, program repair, software supply chain, smart contracts]
 
 julien:
     display_name: "Julien Malka"
@@ -18,6 +20,7 @@ julien:
     image: "/img/people/julien.jpeg"
     webpage: "https://luj.fr/"
     unix_login: julien
+    keywords: [reproducible builds, Nix, software supply chain, build integrity, Linux distributions]
 
 carmine:
     display_name: "Carmine Cesarano"
@@ -25,6 +28,7 @@ carmine:
     image: "/img/people/carmine.jpeg"
     webpage: "https://carminecesarano.github.io/"
     unix_login: carmine
+    keywords: [AI supply chain, AI bill of materials, provenance, runtime enforcement, sandboxing]
 
 javierron:
     display_name: "Javier Ron"
@@ -32,6 +36,7 @@ javierron:
     image: "/img/people/javierron.png"
     webpage: "https://www.kth.se/profile/javierro"
     unix_login: javier
+    keywords: [blockchain clients, zero-knowledge proofs, N-version programming, software provenance, SBOM]
 
 yuxin:
     display_name: "Yuxin Liu"
@@ -39,6 +44,7 @@ yuxin:
     image: "/img/people/yuxin.jpeg"
     webpage: "https://www.kth.se/profile/yuxinli"
     unix_login: yuxin
+    keywords: [JavaScript, npm, software debloating, dependency management, dynamic analysis]
 
 frank:
     display_name: "Frank Garcia"
@@ -46,6 +52,7 @@ frank:
     image: "/img/people/frankrg.jpeg"
     webpage: "https://www.kth.se/profile/frankrg"
     unix_login: frank
+    keywords: [breaking dependency updates, program repair, LLMs for code, code transformation, Java]
 
 aman:
     display_name: "Aman Sharma"
@@ -53,6 +60,7 @@ aman:
     image: "/img/people/aman.jpeg"
     webpage: "https://algomaster99.github.io/"
     unix_login: aman
+    keywords: [software supply chain, SBOM, reproducible builds, runtime integrity, Java]
 
 andre:
     display_name: "André Silva"
@@ -60,6 +68,7 @@ andre:
     image: "/img/people/andre.jpeg"
     webpage: "https://andre15silva.github.io/"
     unix_login: andre
+    keywords: [machine learning for code, program repair, LLM fine-tuning, code benchmarks, latent representations]
 
 sofia:
     display_name: "Sofia Bobadilla"
@@ -67,12 +76,14 @@ sofia:
     image: "/img/people/sofia.jpg"
     webpage: "https://sofiabobadilla.github.io/"
     unix_login: sofbob
+    keywords: [smart contract security, exploit generation, AI agents, smart contract repair, invariants]
 vivi:
     display_name: "Vivi Andersson"
     role: grad
     image: "/img/people/vivi.png"
     webpage: "https://vivi365.github.io/"
     unix_login: vivi
+    keywords: [vulnerability analysis, vulnerability variants, exploit generation, cryptographic API misuse, Go]
     
 raphina:
     display_name: "Raphina Liu"
@@ -80,12 +91,14 @@ raphina:
     image: "/img/people/raphina.jpeg"
     webpage: "https://stamp9.github.io/"
     unix_login: raphina
+    keywords: [software supply chain, smart contract dependencies, blockchain, software reliability, AI agents]
 
 yogya:
     display_name: "Yogya Gamage"
     role: grad
     webpage: "https://www.kth.se/profile/yogya/"
     unix_login: yogya
+    keywords: [dependency management, lockfiles, SBOM, reachability analysis, test generation]
 
 piyusha:
     display_name: "Piyusha Patil"
@@ -100,6 +113,7 @@ sinvel:
     image: "/img/people/sinvel.jpg"
     webpage: "https://val0007.github.io/Portfolio-md/"
     unix_login: sinvel
+    keywords: [RAG, distributed systems, token efficiency]
 
 larissa:
     display_name: "Larissa Schmid"

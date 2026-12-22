@@ -101,7 +101,7 @@ To create a project, just create a markdown file in the `_projects` folder. Here
 Personnel
 ---------
 
-People are listed in a [YAML][] file in `_data/people.yml`. You can list the name, link, bio, and role of each person. Roles (e.g., "Faculty", "Staff", and "Students") are defined in `_config.yml`.
+People are listed in a [YAML][] file in `_data/people.yml`. You can list the name, link, bio, role, and `keywords` of each person. The keywords (3 to 5 research topics) are shown under the name of current members, so that students can find the right supervisor. Roles (e.g., "Faculty", "Staff", and "Students") are defined in `_config.yml`.
 
 [YAML]: https://en.wikipedia.org/wiki/YAML
 
