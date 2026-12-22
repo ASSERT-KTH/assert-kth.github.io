@@ -5,6 +5,8 @@ benoit:
     webpage: "https://softwarediversity.eu/"
     unix_login: benoit
     keywords: [software supply chain, dependency management, software diversity, software testing, generative art]
+    diva_id: u10jjw3x
+    arxiv_name: "Benoit Baudry"
 
 martin:
     display_name: "Martin Monperrus"
@@ -13,6 +15,8 @@ martin:
     webpage: "https://www.monperrus.net/martin/"
     unix_login: martin
     keywords: [AI for software engineering, coding agents, program repair, software supply chain, smart contracts]
+    diva_id: u13jhcyf
+    arxiv_name: "Martin Monperrus"
 
 julien:
     display_name: "Julien Malka"
@@ -21,6 +25,9 @@ julien:
     webpage: "https://luj.fr/"
     unix_login: julien
     keywords: [reproducible builds, Nix, software supply chain, build integrity, Linux distributions]
+    diva_id: u1otdgsb
+    arxiv_name: "Julien Malka"
+    from: 2025
 
 carmine:
     display_name: "Carmine Cesarano"
@@ -29,6 +36,9 @@ carmine:
     webpage: "https://carminecesarano.github.io/"
     unix_login: carmine
     keywords: [AI supply chain, AI bill of materials, provenance, runtime enforcement, sandboxing]
+    diva_id: u1hdm0wp
+    arxiv_name: "Carmine Cesarano"
+    from: 2025
 
 javierron:
     display_name: "Javier Ron"
@@ -37,6 +47,8 @@ javierron:
     webpage: "https://www.kth.se/profile/javierro"
     unix_login: javier
     keywords: [blockchain clients, zero-knowledge proofs, N-version programming, software provenance, SBOM]
+    diva_id: u10qbqw9
+    arxiv_name: "Javier Ron"
 
 yuxin:
     display_name: "Yuxin Liu"
@@ -45,6 +57,7 @@ yuxin:
     webpage: "https://www.kth.se/profile/yuxinli"
     unix_login: yuxin
     keywords: [JavaScript, npm, software debloating, dependency management, dynamic analysis]
+    diva_id: u134oi8z
 
 frank:
     display_name: "Frank Garcia"
@@ -53,6 +66,7 @@ frank:
     webpage: "https://www.kth.se/profile/frankrg"
     unix_login: frank
     keywords: [breaking dependency updates, program repair, LLMs for code, code transformation, Java]
+    diva_id: u1101wkl
 
 aman:
     display_name: "Aman Sharma"
@@ -61,6 +75,7 @@ aman:
     webpage: "https://algomaster99.github.io/"
     unix_login: aman
     keywords: [software supply chain, SBOM, reproducible builds, runtime integrity, Java]
+    diva_id: u1w0zffw
 
 andre:
     display_name: "André Silva"
@@ -69,6 +84,7 @@ andre:
     webpage: "https://andre15silva.github.io/"
     unix_login: andre
     keywords: [machine learning for code, program repair, LLM fine-tuning, code benchmarks, latent representations]
+    diva_id: u1llevf3
 
 sofia:
     display_name: "Sofia Bobadilla"
@@ -77,6 +93,8 @@ sofia:
     webpage: "https://sofiabobadilla.github.io/"
     unix_login: sofbob
     keywords: [smart contract security, exploit generation, AI agents, smart contract repair, invariants]
+    diva_id: u1rrnsvk
+    arxiv_name: "Sofia Bobadilla"
 vivi:
     display_name: "Vivi Andersson"
     role: grad
@@ -84,6 +102,8 @@ vivi:
     webpage: "https://vivi365.github.io/"
     unix_login: vivi
     keywords: [vulnerability analysis, vulnerability variants, exploit generation, cryptographic API misuse, Go]
+    diva_id: u1a9o1o9
+    arxiv_name: "Vivi Andersson"
     
 raphina:
     display_name: "Raphina Liu"
@@ -92,6 +112,8 @@ raphina:
     webpage: "https://stamp9.github.io/"
     unix_login: raphina
     keywords: [software supply chain, smart contract dependencies, blockchain, software reliability, AI agents]
+    diva_id: u11edyd5
+    arxiv_name: "Raphina Liu"
 
 yogya:
     display_name: "Yogya Gamage"
@@ -99,6 +121,8 @@ yogya:
     webpage: "https://www.kth.se/profile/yogya/"
     unix_login: yogya
     keywords: [dependency management, lockfiles, SBOM, reachability analysis, test generation]
+    diva_id: u1ht8wjp
+    arxiv_name: "Yogya Gamage"
 
 piyusha:
     display_name: "Piyusha Patil"
@@ -119,70 +143,107 @@ larissa:
     display_name: "Larissa Schmid"
     role: alum
     bio: "PostDoc 2025–2026, now Machine Learning Engineer at SEB."
+    diva_id: u11odg5m
+    arxiv_name: "Larissa Schmid"
+    from: 2025
+    until: 2026
 
 monica:
     display_name: "Mónica Jin"
     role: alum
     bio: "MSc, now working at Parity Technologies."
+    diva_id: u1cdgl5q
+    from: 2024
+    until: 2025
 
 deepika:
     display_name: "Deepika Tiwari"
     role: alum
     bio: "PhD 2024, now working at System Verification."
     webpage: "https://deee92.github.io/"
+    diva_id: u1jnfduu
+    arxiv_name: "Deepika Tiwari"
+    until: 2024
 
 khashayar:
     display_name: "Khashayar Etemadi"
     role: alum
     bio: "PhD 2024, now PostDoc at ETH Zurich."
     webpage: "https://khesoem.github.io/"
+    diva_id: u1se9lye
+    arxiv_name: "Khashayar Etemadi"
+    from: 2020
+    until: 2024
 javiercabrera:
     display_name: "Javier Cabrera Arteaga"
     role: alum
     bio: "Ph.D., 2024. Now at Hopsworks."
     webpage: "https://www.jacarte.me/"
+    diva_id: u12emcf3
+    arxiv_name: "Javier Cabrera-Arteaga"
+    until: 2024
     
 zimin:
     display_name: "Zimin Chen"
     role: alum
     bio: "Ph.D., 2023. Now at T-System Nordic."
     webpage: "https://scholar.google.com/citations?user=aTuF1c4AAAAJ"
+    diva_id: u1igab2d
+    until: 2023
 
 cesar:
     display_name: "César Soto-Valero"
     role: alum
     bio: "Ph.D., 2023. Now at SEB."
     webpage: "https://www.cesarsotovalero.net/"
+    diva_id: u1xmnpzv
+    arxiv_name: "César Soto-Valero"
+    until: 2023
 
 heye:
     display_name: "He Ye"
     role: alum
     bio: "Ph.D., 2023. Now Assistant Professor at UCL."
     webpage: "https://heye.me/"
+    diva_id: u1kyfvyb
+    until: 2023
 
 fernanda:
     display_name: "Fernanda Madeiral"
     role: alum
     bio: "PostDoc 2020–2022, now Assistant Professor at Universidade Federal de Pernambuco."
     webpage: "https://fermadeiral.github.io/"
+    diva_id: u1biwuov
+    arxiv_name: "Fernanda Madeiral"
+    from: 2020
+    until: 2022
 
 thomas:
     display_name: "Thomas Durieux"
     role: alum
     bio: "PostDoc 2020–2022, now Senior Engineer at Endor Labs."
     webpage: "https://durieux.me/info/"
+    diva_id: u1cvp6cl
+    arxiv_name: "Thomas Durieux"
+    from: 2020
+    until: 2022
 
 long:
     display_name: "Long Zhang"
     role: alum
     bio: "Ph.D., 2022. Now at Electrolux."
     webpage: "https://www.gluckzhang.com/"
+    diva_id: u1ehn029
+    until: 2022
 
 nicolas:
     display_name: "Nicolas Harrand"
     role: alum
     bio: "Ph.D., 2022. Now at Stockholm University."
     webpage: "https://nharrand.github.io/"
+    diva_id: u1y85coy
+    arxiv_name: "Nicolas Harrand"
+    until: 2022
 
       #ugrad-a:
       #    display_name: "Ugrad A"

@@ -26,5 +26,7 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
-      - run: pip install bibble
+      - run: pip install bibble pyyaml
       - run: make
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
