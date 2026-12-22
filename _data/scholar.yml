@@ -1,7 +1,7 @@
 # Google Scholar profiles of publication authors, used to link author names on
 # the publications page (_includes/pub-author.html).
 #
-# Key: the author's name exactly as it appears in bib/pubs.bib. Add one line
+# Key: the author's name exactly as it appears on the page. Add one line
 # per spelling when a name appears in several forms.
 # Value: the `user=` identifier from the profile URL,
 # https://scholar.google.com/citations?user=<identifier>

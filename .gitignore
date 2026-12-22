@@ -1,5 +1,6 @@
 _site
 _includes/pubs.html
+bib/pubs.bib
 /test-deploy.sh
 .bundle/
 vendor/

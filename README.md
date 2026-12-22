@@ -19,7 +19,7 @@ Features
 --------
 
 * Thanks to [Jekyll][], content is just text files. So even faculty should be able to figure it out.
-* Publications list generated from BibTeX.
+* Publications list generated from DiVA and arXiv.
 * Personnel list. Organize your professors, students, staff, and alumni.
 * Easily extensible navigation bar.
 * Responsive (mobile-ready) design based on [Bootstrap][].
@@ -46,13 +46,17 @@ Setup
 Publication List
 ----------------
 
-The list of publications is in `bib/pubs.bib`. Typing `make` will generate `pubs.html`, which contains a pretty, sorted HTML-formatted list of papers. The public page is `publications.html`.
+The publications page is generated at each site build: `make` runs `bib/fetch-pubs.py`, which takes the union of [DiVA](https://kth.diva-portal.org/) and [arXiv](https://arxiv.org/) for the people in `_data/people.yml`, since 2018. No publication is stored in this repository: to add or correct a paper, do it in DiVA or on arXiv, and it shows up at the next build. If one of the two is down, the build fails and the online site stays as it is.
 
-`bib/pubs.bib` is itself generated: `python3 bib/update-pubs.py` downloads the BibTeX file behind [Martin Monperrus's publication list](https://www.monperrus.net/martin/publications), keeps the research papers since 2018 and rewrites `bib/pubs.bib`. Rerun it to pick up new papers, then commit the result. It needs `pybtex`, which comes with bibble.
+The fields used in `_data/people.yml` are:
 
-Because the source is Martin Monperrus's list, the page only covers papers he co-authored. Team papers without him are missing, in particular those of [Benoit Baudry](https://softwarediversity.eu/); adding a second source to `bib/update-pubs.py` would close that gap.
+- `diva_id:` The KTH id of the person in DiVA (`u1...`), shown in the DiVA CSV export after the author's name.
+- `arxiv_name:` The author name to search on arXiv. Leave it out when other arXiv authors have the same name: the papers are then found through co-authors.
+- `from:`, `until:` Years in the team. `until` is mandatory for alumni: only papers that first appeared in that period are listed.
 
-Author names on the page link to Google Scholar profiles listed in `_data/scholar.yml`, keyed by the name as it appears in `bib/pubs.bib`. Authors without an entry are shown as plain text; add a line to link one.
+Links to code repositories are in neither source, unless the arXiv abstract has one: they are in `_data/code.yml`.
+
+Author names on the page link to Google Scholar profiles listed in `_data/scholar.yml`, keyed by the name as it appears on the page. Authors without an entry are shown as plain text; add a line to link one.
 
 
 Personnel

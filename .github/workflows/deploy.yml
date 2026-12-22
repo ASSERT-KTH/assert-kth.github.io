@@ -27,7 +27,7 @@ jobs:
       
       # Following the README
       - name: Install python dependencies
-        run: pip install bibble
+        run: pip install bibble pyyaml
     
       - name: Build
         id: build
