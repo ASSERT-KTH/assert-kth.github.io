@@ -1,0 +1,5 @@
+schema = "https://github.com/monperrus/repo-metadata-schemas/blob/8d047d98109d594bcd48482c851bbfef6574d73e/root.schema.json"
+
+[links]
+schema = "https://github.com/monperrus/repo-metadata-schemas/blob/b4194782572200edf62de1900cc0b31027d6662f/links.schema.json"
+public_url = "https://assert-kth.github.io/"
