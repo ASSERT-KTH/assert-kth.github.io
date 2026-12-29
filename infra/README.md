@@ -5,6 +5,10 @@ Every current team member (role not ending in `alum`) in `_data/people.yml` must
 1. a `unix_login` field in `_data/people.yml`
 2. at least one public SSH key in `infra/ssh-keys/<unix_login>.pub` (authorized_keys format, one key per line, no options)
 
+A key held in hardware says so in its comment: `sk-ssh-ed25519@openssh.com AAAA... LOGIN hardware-key yubikey-1`. For a FIDO2 key
+the type `sk-*` already proves it (`ssh-keygen -t ed25519-sk` makes one); for a TPM key the comment is its owner's word. Lines that start with `#`
+are ignored. Prefer a hardware key: a key in a file can be copied.
+
 ```
 infra/check.py               # silent + exit 0 when complete; lists what is missing otherwise (also checks roles and images)
 infra/check.py --allow-missing-keys  # what CI runs on every PR (.github/workflows/ci.yml): missing keys don't fail

@@ -1,1 +1,4 @@
-ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMRBvc7D9jidAUg99l9u4/K1vQP0HQUBrSyvg2bjdYlk repairnator 2026-11-13
+# hardware key: YubiKey (FIDO2), the private key cannot leave it, each login takes a touch
+sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIDYJEJgaT4FbyhyhpJ+U433EuWmYUdFFs8du3tuX9rGTAAAABHNzaDo= martin hardware-key yubikey-1
+# hardware key: YubiKey (FIDO2), the private key cannot leave it, each login takes a touch
+sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIGrY35KB2fQ47Vx7TX4ZQ6eRsJCIT1EGO/DI3ldUJdRgAAAABHNzaDo= martin hardware-key yubikey-2
